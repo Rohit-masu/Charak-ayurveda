@@ -176,13 +176,18 @@ function Slide({ slide, active, onOpen }) {
       )}
       {banner && (
         <>
+          {/* banner fits the slide height on the right; its left edge fades into imageBg, so it never zooms to cover */}
+          <div aria-hidden="true" className="absolute inset-0 hidden lg:block" style={{ background: slide.imageBg || slide.bg }} />
           <img
             src={banner}
             alt=""
             aria-hidden="true"
             loading={slide === heroSlides[0] ? "eager" : "lazy"}
-            className={`absolute inset-0 hidden h-full w-full object-cover lg:block ${active ? "animate-[ken-burns_14s_ease-out_both]" : ""}`}
-            style={{ objectPosition: "70% 50%" }}
+            className="absolute inset-y-0 right-0 hidden h-full w-auto max-w-none lg:block"
+            style={{
+              maskImage: "linear-gradient(90deg, transparent 0%, #000 22%)",
+              WebkitMaskImage: "linear-gradient(90deg, transparent 0%, #000 22%)",
+            }}
           />
           {/* keeps the text side readable if the plain area of the banner is busier than asked for */}
           <div

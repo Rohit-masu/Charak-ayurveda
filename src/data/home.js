@@ -9,12 +9,15 @@ const bestSaving = Math.max(0, ...offers.map((o) => offerMrp(o) - o.price));
 // chips (optional): [{ icon, text, pos }] small floating facts around the packs — removed for now (client feedback)
 // dark: light text on a dark backdrop
 // image (optional): full Gemini banner with the real packs already in it (docs/GEMINI_ASSETS_V5.md, H1–H4).
-//   When present it replaces scene, watermark and the cut-outs; on mobile it shows cropped to a square below the text.
+//   When present it replaces scene, watermark and the cut-outs; on mobile it shows cropped 4:3 below the text.
+//   On desktop the banner fits the slide height on the right; imageBg (the colours down the banner's left edge)
+//   fills the space to its left, so the banner never has to zoom in to cover wide screens.
 export const heroSlides = [
   {
     id: "brand",
     dark: true,
     image: asset("hero-brand"),
+    imageBg: "linear-gradient(180deg, #090909 4%, #0c0c0c 13%, #111111 21%, #191718 29%, #1f1e1f 38%, #242224 46%, #2b282b 54%, #2c2b2d 63%, #2e2e2d 71%, #323233 79%, #363538 88%, #38383a 96%)",
     scene: "slate",
     bg: "#151a17",
     label: "Charak Ayurveda · चरक आयुर्वेद",
@@ -27,6 +30,7 @@ export const heroSlides = [
   {
     id: "capsule",
     image: asset("hero-capsule"),
+    imageBg: "linear-gradient(180deg, #929f87 4%, #919e85 13%, #919e85 21%, #8f9c81 29%, #8a977c 38%, #89947a 46%, #869277 54%, #7b876e 63%, #b3a98d 71%, #e9e0cc 79%, #e3dac6 88%, #e2d8c5 96%)",
     bg: "radial-gradient(ellipse at 72% 50%, #F4F7EE 0%, #DCE7D3 55%, #C9DABF 100%)",
     watermark: "रति शक्ति",
     label: "New launch",
@@ -41,6 +45,7 @@ export const heroSlides = [
     id: "powder",
     dark: true,
     image: asset("hero-powder"),
+    imageBg: "linear-gradient(180deg, #0b0201 4%, #0d0201 13%, #0e0201 21%, #110302 29%, #120303 38%, #110303 46%, #110303 54%, #110303 63%, #100403 71%, #110605 79%, #130908 88%, #160d0c 96%)",
     scene: "silk",
     bg: "#2a1418",
     label: "Rati Shakti Powder",
