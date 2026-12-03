@@ -65,8 +65,8 @@ export const productVars = (p, pack = 0) => {
 };
 
 // "Shop by concern" circles (client's reference layout). `products` lists product ids from above.
-// A concern with no products shows "Coming soon". The whole section stays hidden until at least
-// `minLiveConcerns` have products, so the page never shows a row of mostly empty circles.
+// A concern with no products shows "Coming soon" and is not clickable — add ids here as new products arrive.
+// The section shows while at least `minLiveConcerns` concerns have products (0 = always show).
 // `icon` keys map to lucide icons in components/sections/Concerns.jsx.
 // Keep labels to general wellness areas; never name a disease or promise a result (Drugs & Magic Remedies Act).
 export const concerns = [
@@ -80,7 +80,7 @@ export const concerns = [
   { id: "weight", label: "Weight Management", icon: "weight", products: [] },
 ];
 
-export const minLiveConcerns = 3;
+export const minLiveConcerns = 0;
 
 export const productsFor = (concern) => concern.products.map((id) => products.find((p) => p.id === id)).filter(Boolean);
 

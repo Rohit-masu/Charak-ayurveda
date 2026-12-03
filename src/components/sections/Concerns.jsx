@@ -60,14 +60,14 @@ export default function Concerns({ onOpen }) {
                   <span
                     className={`grid aspect-square w-28 place-items-center rounded-full outline-dashed outline-1 outline-offset-[5px] transition-[transform,outline-offset,background-color] duration-700 ease-lux sm:w-32 xl:w-[7.25rem] 2xl:w-32 ${
                       live
-                        ? "bg-forest text-brand-light outline-brand/70 group-hover:-translate-y-1.5 group-hover:bg-graphite-light group-hover:outline-offset-[9px]"
+                        ? "bg-forest text-gold-light outline-gold/70 group-hover:-translate-y-1.5 group-hover:bg-graphite-light group-hover:outline-offset-[9px]"
                         : "bg-sandstone/70 text-charcoal/45 outline-charcoal/15"
                     }`}
                   >
                     <Icon size={44} strokeWidth={1.25} className={live ? "transition-transform duration-700 ease-lux group-hover:scale-110" : ""} />
                   </span>
                   <span className="mt-5 font-display text-xl leading-tight text-charcoal">{c.label}</span>
-                  <span className={`mt-1 text-xs ${live ? "text-charcoal/50 group-hover:text-brand-dark" : "text-brand-dark/80"}`}>
+                  <span className={`mt-1 text-xs ${live ? "text-charcoal/50 group-hover:text-brand-dark" : "text-gold-dark"}`}>
                     {live ? `${list.length} ${list.length === 1 ? "product" : "products"}` : "Coming soon"}
                   </span>
                 </button>
