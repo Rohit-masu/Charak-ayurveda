@@ -11,9 +11,9 @@ export default function Faq() {
     <section id="faq" className="bg-sand py-24 text-charcoal sm:py-32">
       <div className="shell">
         <div className="text-center">
-          <p className="label text-bronze-dark">Questions</p>
+          <p className="label text-brand-dark">Questions</p>
           <SplitText className="display mt-6 text-[clamp(2.4rem,4.4vw,4.4rem)] text-charcoal">
-            Frequently asked <em className="font-normal italic text-bronze-dark">questions.</em>
+            Frequently asked <em className="font-normal italic text-brand-dark">questions.</em>
           </SplitText>
           <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-charcoal/60">{faqIntro}</p>
         </div>
@@ -31,7 +31,7 @@ export default function Faq() {
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${i}`}
                     onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-[1.45rem] leading-snug text-charcoal transition-colors hover:text-bronze-dark sm:text-[1.6rem]"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-[1.45rem] leading-snug text-charcoal transition-colors hover:text-brand-dark sm:text-[1.6rem]"
                   >
                     {f.q}
                     <span

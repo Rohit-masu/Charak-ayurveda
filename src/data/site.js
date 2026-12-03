@@ -7,7 +7,6 @@ export const site = {
   tagline: "The Wisdom of Ayurveda, Carried Forward",
   disclaimer:
     "These products are Ayurvedic proprietary medicines. Use as directed by an Ayurvedic physician. Individual results may vary. Keep out of reach of children.",
-  conceptNote: "Concept visual — final packaging may differ.",
 };
 
 // Privacy policy details (src/pages/Privacy.jsx). Bracketed values are placeholders: get them from the client,
@@ -110,9 +109,9 @@ export const reasons = [
     text: "Proprietary Ayurvedic formulations, made and packed under the Charak Ayurveda name.",
   },
   {
-    icon: "users",
-    title: "For men and for women",
-    text: "Rati Shakti comes as two separate formulations — one for men, one for women.",
+    icon: "message",
+    title: "Order on WhatsApp",
+    text: "Message us with the product you want, and our team will confirm the price and availability.",
   },
   {
     icon: "scroll",
@@ -139,8 +138,8 @@ export const faqs = [
     a: "Orders are taken on WhatsApp. Message us with the product you want, and our team will confirm the price and availability, or tell you where the products are available near you.",
   },
   {
-    q: "What is the difference between Rati Shakti Men and Rati Shakti Women?",
-    a: "They are two separate formulations in the Rati Shakti range — one made for men and one made for women. Each pack carries its own ingredients and directions.",
+    q: "Where can I read the ingredients and directions?",
+    a: "They are printed on every pack. If you have a question before you choose, our BAMS doctor can help on WhatsApp, free of charge.",
   },
   {
     q: "I am a doctor, chemist or distributor. How do I get the catalogue?",

@@ -17,11 +17,11 @@ function validate(v) {
 function Field({ id, label, error, children }) {
   return (
     <div className="group relative">
-      <label htmlFor={id} className="label block text-charcoal/50 transition-colors group-focus-within:text-bronze-dark">
+      <label htmlFor={id} className="label block text-charcoal/50 transition-colors group-focus-within:text-brand-dark">
         {label}
       </label>
       {children}
-      <span className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-bronze-dark transition-transform duration-700 ease-lux group-focus-within:scale-x-100" />
+      <span className="pointer-events-none absolute bottom-0 left-0 h-px w-full origin-left scale-x-0 bg-brand-dark transition-transform duration-700 ease-lux group-focus-within:scale-x-100" />
       {error && (
         <p id={`${id}-error`} className="mt-2 text-xs text-[#9b2c1f]">
           {error}
@@ -59,9 +59,9 @@ export default function Contact({ type, onTypeChange }) {
     <section id="connect" className="relative bg-ivory py-28 text-charcoal sm:py-40">
       <div className="shell grid gap-20 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <p className="label text-bronze-dark">Chapter 07 — Connect With Us</p>
+          <p className="label text-brand-dark">Chapter 06 — Connect With Us</p>
           <SplitText className="display mt-8 text-[clamp(3.4rem,7vw,7.5rem)]">
-            Let&rsquo;s <em className="font-normal italic text-bronze-dark">talk.</em>
+            Let&rsquo;s <em className="font-normal italic text-brand-dark">talk.</em>
           </SplitText>
           <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-charcoal/60">
             Whether you are a doctor, a chemist, a distributor, a customer or applying to join our team, write to us and our team will respond.
@@ -69,25 +69,25 @@ export default function Contact({ type, onTypeChange }) {
 
           <ul className="mt-14 space-y-6 border-t border-charcoal/10 pt-10">
             <li className="flex gap-4">
-              <Phone size={18} strokeWidth={1.4} className="mt-1 text-bronze-dark" />
-              <a href={contact.phoneHref} className="font-display text-2xl hover:text-bronze-dark">
+              <Phone size={18} strokeWidth={1.4} className="mt-1 text-brand-dark" />
+              <a href={contact.phoneHref} className="font-display text-2xl hover:text-brand-dark">
                 {contact.phoneDisplay}
               </a>
             </li>
             <li className="flex gap-4">
-              <Mail size={18} strokeWidth={1.4} className="mt-1 text-bronze-dark" />
-              <a href={`mailto:${contact.email}`} className="font-display text-2xl hover:text-bronze-dark">
+              <Mail size={18} strokeWidth={1.4} className="mt-1 text-brand-dark" />
+              <a href={`mailto:${contact.email}`} className="font-display text-2xl hover:text-brand-dark">
                 {contact.email}
               </a>
             </li>
             <li className="flex gap-4">
-              <MapPin size={18} strokeWidth={1.4} className="mt-1 shrink-0 text-bronze-dark" />
+              <MapPin size={18} strokeWidth={1.4} className="mt-1 shrink-0 text-brand-dark" />
               <p className="text-[15px] leading-relaxed text-charcoal/70">
                 {contact.address}
                 <br />
                 <span className="text-charcoal/45">{contact.hours}</span>
                 {contact.mapsUrl && (
-                  <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block text-bronze-dark underline-offset-4 hover:underline">
+                  <a href={contact.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-2 block text-brand-dark underline-offset-4 hover:underline">
                     Open in Google Maps
                   </a>
                 )}
@@ -103,7 +103,7 @@ export default function Contact({ type, onTypeChange }) {
               {enquiryTypes.map((t) => (
                 <label
                   key={t}
-                  className={`cursor-pointer rounded-full border px-4 py-2.5 text-[13px] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-bronze ${
+                  className={`cursor-pointer rounded-full border px-4 py-2.5 text-[13px] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
                     t === type ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/15 text-charcoal/70 hover:border-charcoal/40"
                   }`}
                 >
@@ -136,7 +136,7 @@ export default function Contact({ type, onTypeChange }) {
                 className="group inline-flex h-14 items-center gap-3 whitespace-nowrap rounded-full bg-charcoal pl-7 pr-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-ivory transition-colors duration-500 hover:bg-graphite-light"
               >
                 Continue on WhatsApp
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-bronze text-charcoal transition-transform duration-500 group-hover:rotate-45">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-charcoal transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight size={16} />
                 </span>
               </button>
@@ -145,7 +145,7 @@ export default function Contact({ type, onTypeChange }) {
               {opened
                 ? "WhatsApp has opened with your message. Press send there to reach our team."
                 : "Your enquiry opens in WhatsApp, ready to send."}{" "}
-              <a href="/privacy" className="underline decoration-charcoal/30 underline-offset-4 hover:text-bronze-dark">
+              <a href="/privacy" className="underline decoration-charcoal/30 underline-offset-4 hover:text-brand-dark">
                 Privacy policy
               </a>
             </p>

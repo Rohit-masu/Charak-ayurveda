@@ -4,17 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        // v3 palette: warm ivory + deep charcoal + muted bronze (see docs/REDESIGN_PLAN.md).
-        // Product colours do not live here — each product carries its own `theme` in src/data/products.js.
-        ivory: "#F7F3EC",
-        paper: "#FCFAF6",
-        sand: "#EEE6D9",
-        sandstone: "#DCCDB6",
-        charcoal: "#1E1C1A",
-        graphite: { DEFAULT: "#2A2724", light: "#36322E" },
-        onyx: "#121110",
-        stone: "#6F675E",
-        bronze: { DEFAULT: "#B3905F", light: "#D8BF96", dark: "#7A5A33" },
+        // v4 palette: clean white + deep green-black + controlled green accents, matched to the
+        // Rati Shakti packaging. Product colours live on each product's `theme` in src/data/products.js.
+        // Token names are semantic and kept from v3 so components did not need a rename sweep.
+        ivory: "#FAFBF9", // page background
+        paper: "#FFFFFF", // cards, inputs, dialogs
+        sand: "#F1F5F2", // alternate sections, soft cards
+        sandstone: "#D8E2DA", // borders, dividers
+        charcoal: "#16211B", // headings, body text, dark sections
+        graphite: { DEFAULT: "#1E2C24", light: "#2A3B31" },
+        onyx: "#0D1510",
+        stone: "#5E6B63", // captions (AA on white)
+        brand: { DEFAULT: "#4F9D6E", light: "#9ED3B0", dark: "#1E5E3A" }, // DEFAULT takes dark text; dark is for small text on light
       },
       fontFamily: {
         display: ["'Fraunces Variable'", "Georgia", "serif"],

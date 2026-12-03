@@ -77,16 +77,16 @@ export default function Privacy() {
     <div className="min-h-screen bg-ivory text-charcoal">
       <header className="border-b border-charcoal/10">
         <div className="shell flex h-20 items-center justify-between">
-          <a href="/" className="flex items-center gap-3 text-bronze">
+          <a href="/" className="flex items-center gap-3 text-brand">
             <Crest className="h-10 w-10" />
             <span className="leading-none">
               <span className="block font-display text-[19px] tracking-[0.22em] text-charcoal">CHARAK</span>
-              <span className="label mt-1 block text-[8.5px] text-bronze-dark">Ayurveda</span>
+              <span className="label mt-1 block text-[8.5px] text-brand-dark">Ayurveda</span>
             </span>
           </a>
           <a
             href="/"
-            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/70 transition-colors hover:text-bronze-dark"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/70 transition-colors hover:text-brand-dark"
           >
             <ArrowLeft size={14} /> Back to the site
           </a>
@@ -96,13 +96,13 @@ export default function Privacy() {
       <main className="shell py-20 sm:py-28">
         <div className="mx-auto max-w-3xl">
           {legal.draft && (
-            <p className="mb-10 inline-block rounded-full border border-bronze/40 bg-sand px-4 py-2 text-xs text-bronze-dark">
+            <p className="mb-10 inline-block rounded-full border border-brand/40 bg-sand px-4 py-2 text-xs text-brand-dark">
               Draft — to be reviewed by {site.brand} before launch
             </p>
           )}
-          <p className="label text-bronze-dark">{site.brand}</p>
+          <p className="label text-brand-dark">{site.brand}</p>
           <h1 className="display mt-6 text-[clamp(2.8rem,6vw,5rem)]">
-            Privacy <em className="font-normal italic text-bronze-dark">policy.</em>
+            Privacy <em className="font-normal italic text-brand-dark">policy.</em>
           </h1>
           <p className="mt-6 text-sm text-charcoal/55">Last updated: {legal.updated}</p>
 
@@ -128,7 +128,7 @@ export default function Privacy() {
           <span>
             © {year} {site.brand}
           </span>
-          <a href="/" className="hover:text-bronze">
+          <a href="/" className="hover:text-brand">
             Back to the site
           </a>
         </div>

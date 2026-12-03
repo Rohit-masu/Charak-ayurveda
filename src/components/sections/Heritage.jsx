@@ -8,7 +8,7 @@ import { images } from "../../data/products";
 const craft = [
   { k: "The text", v: "The Charaka Samhita, one of the classical texts of Ayurveda." },
   { k: "The name", v: "Charak Ayurveda carries that name, and its crest, into a modern range." },
-  { k: "The range", v: "Rati Shakti for men and for women, with more formulations to follow." },
+  { k: "The range", v: "Rati Shakti is the first formulation, with more to follow." },
 ];
 
 export default function Heritage() {
@@ -61,7 +61,7 @@ export default function Heritage() {
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/5" />
         </div>
         <div data-reveal-copy className="shell absolute inset-x-0 bottom-0 z-10 pb-16 sm:pb-24">
-          <p className="label text-bronze-light">Chapter 04 — Heritage</p>
+          <p className="label text-brand-light">Chapter 03 — Heritage</p>
           <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
             <h2 className="display text-[clamp(2.8rem,6vw,6.5rem)] lg:col-span-7">
               Rooted in a <em className="accent-text font-normal">living</em> tradition.
@@ -77,7 +77,7 @@ export default function Heritage() {
       <div data-craft className="relative overflow-hidden py-28 sm:py-40">
         <div className="shell grid items-center gap-16 lg:grid-cols-12">
           <div className="relative lg:col-span-6">
-            <div className="relative mx-auto aspect-[4/5] max-w-[520px] overflow-hidden arch border border-bronze/25">
+            <div className="relative mx-auto aspect-[4/5] max-w-[520px] overflow-hidden arch border border-brand/25">
               <img
                 data-craft-img
                 src={images.craft}
@@ -90,14 +90,14 @@ export default function Heritage() {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <Crest className="h-14 w-14 text-bronze" />
+            <Crest className="h-14 w-14 text-brand" />
             <SplitText className="display mt-8 text-[clamp(2.6rem,4.6vw,4.8rem)]">
               A classic, <em className="accent-text font-normal">carried forward.</em>
             </SplitText>
             <dl className="mt-12 space-y-0 border-t border-ivory/10">
               {craft.map((c, i) => (
                 <div key={c.k} data-craft-item className="grid grid-cols-[3rem_1fr] gap-4 border-b border-ivory/10 py-6">
-                  <dt className="font-display text-2xl italic text-bronze">0{i + 1}</dt>
+                  <dt className="font-display text-2xl italic text-brand">0{i + 1}</dt>
                   <dd>
                     <span className="block font-display text-2xl text-ivory">{c.k}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-ivory/65">{c.v}</span>

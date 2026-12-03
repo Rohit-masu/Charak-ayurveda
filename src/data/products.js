@@ -1,60 +1,51 @@
 // Product wording comes only from the client or from what is printed on the packs.
 // Do not add benefits, claims, ingredients, prices or certifications here unless the client supplies them.
 // Empty fields (line, labels, ingredients, directions) hide their UI.
-import menStage from "../assets/img/v3/rati-shakti-men-stage.webp";
-import menLight from "../assets/img/v3/rati-shakti-men-light.webp";
-import womenStage from "../assets/img/v3/rati-shakti-women-stage.webp";
-import womenLight from "../assets/img/v3/rati-shakti-women-light.webp";
-import sceneMen from "../assets/img/v3/scene-men.webp";
-import sceneWomen from "../assets/img/v3/scene-women.webp";
-import heroDuo from "../assets/img/v3/hero-duo.webp";
+//
+// Static data for the public launch. The shape below is what the Admin product API will return later,
+// so swapping this array for a fetch should not need component changes.
+import capsuleGreenWhite from "../assets/img/products/rati-shakti-capsule-green-white.webp";
+import capsuleGreenAmber from "../assets/img/products/rati-shakti-capsule-green-amber.webp";
+import powderTub from "../assets/img/products/rati-shakti-powder-tub.webp";
+import powderJar from "../assets/img/products/rati-shakti-powder-jar.webp";
 import manuscript from "../assets/img/v3/heritage-manuscript.webp";
 import craft from "../assets/img/v3/heritage-craft.webp";
 
-export const images = { heroDuo, manuscript, craft };
+export const images = { manuscript, craft };
 
-// Adding a product = one entry here plus its images. Nothing in the components changes.
+// Adding a product = one entry here plus its pack images. Nothing in the components changes.
 //
-// theme   — the product's own colours, exposed to components as CSS variables (see productVars below)
-//   deep:   panel / dialog background (match the stage photo's backdrop)
-//   accent: chips, rules and highlights on the deep colour
-//   tint:   light stage colour (match the light photo's backdrop)
-//   glow:   soft light behind the pack
-// concept — true while the images are AI concept visuals; the UI says so
-// stage   — tall photo on the product's deep colour (4:5)
-// light   — square photo on a light backdrop (1:1)
-// scene   — wide atmospheric texture shown behind the details on hover (16:9), no product in it
-// packs   — `label` may stay empty until the client confirms pack sizes
+// theme — the product's colours, exposed to components as CSS variables (see productVars below)
+//   deep:   buttons, rules and active states
+//   accent: small highlights (active pack border, chips)
+//   tint:   the light stage behind the pack shot
+// packs — each pack shot is a transparent cut-out (WebP with alpha) of the real packaging;
+//         packs[0] is the product's cover image everywhere on the site.
+//
+// Rati Shakti: the client is choosing between four packaging designs (source renders in
+// src/assets/rati_shakti/). All four are listed as packs until one is final; then delete the others.
+// Rati Shakti Women is off the site until it has real packaging; its v3 concept images are still in assets/img/v3.
 export const products = [
   {
     id: "rati-shakti-men",
     numeral: "I",
-    name: "Rati Shakti Men",
+    name: "Rati Shakti",
     category: "For men",
     line: "An Ayurvedic formulation from Charak Ayurveda.",
     labels: [],
     ingredients: [],
     directions: "",
-    concept: true,
-    theme: { deep: "#141210", accent: "#C9A774", tint: "#EFE3D2", glow: "rgba(201,167,116,0.28)" },
-    images: { stage: menStage, light: menLight, scene: sceneMen },
-    packs: [{ label: "", image: menStage, light: menLight }],
-  },
-  {
-    id: "rati-shakti-women",
-    numeral: "II",
-    name: "Rati Shakti Women",
-    category: "For women",
-    line: "An Ayurvedic formulation from Charak Ayurveda.",
-    labels: [],
-    ingredients: [],
-    directions: "",
-    concept: true,
-    theme: { deep: "#5B2530", accent: "#E2A9A6", tint: "#EFE3D2", glow: "rgba(226,169,166,0.26)" },
-    images: { stage: womenStage, light: womenLight, scene: sceneWomen },
-    packs: [{ label: "", image: womenStage, light: womenLight }],
+    theme: { deep: "#1E5E3A", accent: "#4F9D6E", tint: "#EEF4EF" },
+    packs: [
+      { label: "Capsules — green & white", image: capsuleGreenWhite },
+      { label: "Capsules — green & amber", image: capsuleGreenAmber },
+      { label: "Powder — tub", image: powderTub },
+      { label: "Powder — jar & box", image: powderJar },
+    ],
   },
 ];
+
+export const coverImage = (p) => p.packs[0].image;
 
 // Inline style that exposes a product's theme to Tailwind arbitrary values,
 // e.g. bg-[var(--p-deep)], text-[var(--p-accent)].
@@ -62,15 +53,15 @@ export const productVars = (p) => ({
   "--p-deep": p.theme.deep,
   "--p-accent": p.theme.accent,
   "--p-tint": p.theme.tint,
-  "--p-glow": p.theme.glow,
 });
 
 // "Shop by concern" circles (client's reference layout). `products` lists product ids from above.
-// A concern with no products shows "Coming soon" and is not clickable — add ids here as new products arrive.
+// A concern with no products shows "Coming soon". The whole section stays hidden until at least
+// `minLiveConcerns` have products, so the page never shows a row of mostly empty circles.
 // `icon` keys map to lucide icons in components/sections/Concerns.jsx.
 // Keep labels to general wellness areas; never name a disease or promise a result (Drugs & Magic Remedies Act).
 export const concerns = [
-  { id: "vitality", label: "Strength & Vitality", icon: "flame", products: ["rati-shakti-men", "rati-shakti-women"] },
+  { id: "vitality", label: "Strength & Vitality", icon: "flame", products: ["rati-shakti-men"] },
   { id: "digestive", label: "Digestive Health", icon: "digestive", products: [] },
   { id: "joint", label: "Joint Care", icon: "joint", products: [] },
   { id: "energy", label: "Stress & Energy", icon: "energy", products: [] },
@@ -80,6 +71,8 @@ export const concerns = [
   { id: "weight", label: "Weight Management", icon: "weight", products: [] },
 ];
 
+export const minLiveConcerns = 3;
+
 export const productsFor = (concern) => concern.products.map((id) => products.find((p) => p.id === id)).filter(Boolean);
 
 // Combo offers — empty until the client confirms pairings; the section hides itself while empty.
@@ -88,7 +81,7 @@ export const productsFor = (concern) => concern.products.map((id) => products.fi
 export const combos = [];
 
 // Classical Ayurvedic botanicals — names and Devanagari spellings only, no therapeutic descriptions.
-// They decorate the hero wheel. The Botanicals section only appears once a product lists one of them in `ingredients`.
+// The Botanicals section only appears once a product lists one of them in `ingredients`.
 export const botanicals = [
   { name: "Shilajit", deva: "शिलाजीत", latin: "Asphaltum punjabianum" },
   { name: "Ashwagandha", deva: "अश्वगंधा", latin: "Withania somnifera" },

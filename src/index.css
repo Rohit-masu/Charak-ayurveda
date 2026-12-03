@@ -23,10 +23,10 @@
     overflow-x: clip;
   }
   ::selection {
-    @apply bg-bronze text-charcoal;
+    @apply bg-brand text-charcoal;
   }
   :focus-visible {
-    outline: 1px solid theme("colors.bronze.DEFAULT");
+    outline: 1px solid theme("colors.brand.DEFAULT");
     outline-offset: 4px;
   }
   img {
@@ -45,52 +45,23 @@
   .display {
     @apply font-display font-light leading-[0.98] tracking-[-0.025em];
   }
-  /* Italic accent word on dark sections: muted bronze with a slow, low-contrast sheen. */
+  /* Italic accent word on dark sections: flat light green, no sheen. */
   .accent-text {
-    background: linear-gradient(100deg, #b3905f 0%, #d8bf96 30%, #c4a374 55%, #e3cfac 72%, #b3905f 100%);
-    background-size: 220% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: bronze-sheen 9s ease-in-out infinite;
+    color: theme("colors.brand.light");
   }
   /* Arched frame for 4:5 boxes: elliptical radii keep the top a true semicircle and the bottom corners intact. */
   .arch {
     border-radius: 50% 50% 1.5rem 1.5rem / 40% 40% 1.5rem 1.5rem;
   }
   .hairline {
-    background: linear-gradient(90deg, transparent, rgba(179, 144, 95, 0.55), transparent);
+    background: linear-gradient(90deg, transparent, rgba(79, 157, 110, 0.5), transparent);
     height: 1px;
-  }
-  /* Film grain over the whole page, so flat ivory reads as printed paper */
-  .grain {
-    pointer-events: none;
-    position: fixed;
-    inset: -50%;
-    z-index: 90;
-    opacity: 0.045;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    animation: grain 1.2s steps(6) infinite;
   }
   .split-line {
     overflow: clip;
     padding-bottom: 0.1em;
     margin-bottom: -0.1em;
   }
-}
-
-@keyframes bronze-sheen {
-  0%, 100% { background-position: 100% 0; }
-  50% { background-position: 0% 0; }
-}
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-4%, 3%); }
-  40% { transform: translate(3%, -5%); }
-  60% { transform: translate(-2%, 6%); }
-  80% { transform: translate(5%, -2%); }
-  100% { transform: translate(0, 0); }
 }
 
 @keyframes fade-up {

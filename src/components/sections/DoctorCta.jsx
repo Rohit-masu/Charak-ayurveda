@@ -18,11 +18,11 @@ export default function DoctorCta() {
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -left-32 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full blur-3xl"
-        style={{ background: "radial-gradient(circle, rgba(179,144,95,0.16), transparent 65%)" }}
+        style={{ background: "radial-gradient(circle, rgba(79,157,110,0.10), transparent 65%)" }}
       />
       <div className="shell relative grid items-center gap-14 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="label text-bronze">Ask our doctor</p>
+          <p className="label text-brand">Ask our doctor</p>
           <SplitText className="display mt-6 text-[clamp(2.6rem,5vw,5.2rem)]">
             Questions? Ask an <em className="accent-text font-normal">Ayurvedic doctor.</em>
           </SplitText>
@@ -31,19 +31,19 @@ export default function DoctorCta() {
             use any product as directed by an Ayurvedic physician.
           </p>
           <div className="mt-10">
-            <ArrowLink href={doctorConsultUrl("Rati Shakti")} variant="bronze" external>
+            <ArrowLink href={doctorConsultUrl("Rati Shakti")} variant="brand" external>
               {doctor.free ? "Free consultation on WhatsApp" : "Consult on WhatsApp"}
             </ArrowLink>
           </div>
         </div>
 
         <div className="lg:col-span-4 lg:col-start-9">
-          <div className="rounded-[28px] border border-bronze/20 bg-graphite p-8 sm:p-10">
-            <Crest className="h-14 w-14 text-bronze" />
+          <div className="rounded-[28px] border border-brand/20 bg-graphite p-8 sm:p-10">
+            <Crest className="h-14 w-14 text-brand" />
             <ul className="mt-8 space-y-5">
               {points.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-bronze/30 text-bronze">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-brand/30 text-brand">
                     <Icon size={18} strokeWidth={1.4} />
                   </span>
                   <span className="font-display text-xl text-ivory">{text}</span>

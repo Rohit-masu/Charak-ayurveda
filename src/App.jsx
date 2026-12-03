@@ -54,12 +54,11 @@ export default function App() {
 
   return (
     <>
-      <a href="#products" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-bronze focus:px-5 focus:py-3 focus:text-charcoal">
+      <a href="#products" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[110] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-charcoal">
         Skip to the products
       </a>
       <Preloader />
       <Cursor />
-      <div className="grain" aria-hidden="true" />
       <Navbar onOpenProduct={openProduct} onChooseType={setEnquiryType} />
       <main>
         <Hero />

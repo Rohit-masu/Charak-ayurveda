@@ -23,16 +23,16 @@ function ComboCard({ combo }) {
   return (
     <article
       data-combo
-      className="group flex flex-col overflow-hidden rounded-[28px] border border-bronze/25 bg-sand shadow-[0_30px_60px_-45px_rgba(30,28,26,0.4)] transition-[transform,border-color] duration-700 ease-lux hover:-translate-y-1.5 hover:border-bronze/60"
+      className="group flex flex-col overflow-hidden rounded-[28px] border border-brand/25 bg-sand shadow-[0_30px_60px_-45px_rgba(22,33,27,0.4)] transition-[transform,border-color] duration-700 ease-lux hover:-translate-y-1.5 hover:border-brand/60"
     >
       <div className="relative flex h-64 items-end justify-center gap-2 overflow-hidden bg-charcoal px-6 pb-6 pt-10">
         <div
           aria-hidden="true"
           className="absolute inset-x-[15%] inset-y-[10%] rounded-full blur-2xl"
-          style={{ background: "radial-gradient(circle, rgba(179,144,95,0.35), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(79,157,110,0.10), transparent 70%)" }}
         />
         {off > 0 && (
-          <span className="absolute left-5 top-5 rounded-full bg-bronze px-3 py-1 text-[11px] font-semibold tracking-wide text-charcoal">
+          <span className="absolute left-5 top-5 rounded-full bg-brand px-3 py-1 text-[11px] font-semibold tracking-wide text-charcoal">
             {off}% off
           </span>
         )}
@@ -54,7 +54,7 @@ function ComboCard({ combo }) {
         <ul className="mt-4 space-y-2 border-t border-charcoal/10 pt-4">
           {combo.items.map(({ product, pack }, i) => (
             <li key={product.id} className="flex items-start gap-3 text-sm text-charcoal/70">
-              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-bronze/50 text-bronze-dark">
+              <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-brand/50 text-brand-dark">
                 {i === 0 ? <span className="h-1 w-1 rounded-full bg-current" /> : <Plus size={11} />}
               </span>
               <span>
@@ -70,10 +70,10 @@ function ComboCard({ combo }) {
             href={comboEnquiryUrl(combo)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/btn inline-flex h-11 items-center gap-2 rounded-full bg-charcoal pl-5 pr-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-500 hover:bg-bronze hover:text-charcoal"
+            className="group/btn inline-flex h-11 items-center gap-2 rounded-full bg-charcoal pl-5 pr-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-500 hover:bg-brand hover:text-charcoal"
           >
             Order on WhatsApp
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-bronze text-charcoal transition-transform duration-500 group-hover/btn:rotate-45">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-charcoal transition-transform duration-500 group-hover/btn:rotate-45">
               <ArrowUpRight size={14} />
             </span>
           </a>
@@ -101,9 +101,9 @@ export default function Combos() {
       <div className="shell">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="label text-bronze-dark">Combos</p>
+            <p className="label text-brand-dark">Combos</p>
             <SplitText className="display mt-6 text-[clamp(2.6rem,5vw,5.2rem)] text-charcoal">
-              Better <em className="font-normal italic text-bronze-dark">together.</em>
+              Better <em className="font-normal italic text-brand-dark">together.</em>
             </SplitText>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-charcoal/60 lg:col-span-4 lg:col-start-9">

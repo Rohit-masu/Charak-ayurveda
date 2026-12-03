@@ -31,11 +31,11 @@ export default function Career({ onChooseType }) {
       </span>
       <div className="shell relative grid gap-16 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <p className="label text-bronze-dark">Chapter 05 — Career</p>
+          <p className="label text-brand-dark">Chapter 04 — Career</p>
           <SplitText className="display mt-8 text-[clamp(3rem,6vw,6.4rem)] text-charcoal">
             Grow with
             <br />
-            <em className="font-normal italic text-bronze-dark">Charak Ayurveda.</em>
+            <em className="font-normal italic text-brand-dark">Charak Ayurveda.</em>
           </SplitText>
           <p className="mt-8 max-w-md text-[15px] leading-relaxed text-charcoal/65">{careers.intro}</p>
           <div className="mt-10">
@@ -55,7 +55,7 @@ export default function Career({ onChooseType }) {
                     {r.note && <span className="mt-1 block text-sm text-charcoal/55">{r.note}</span>}
                   </span>
                   {r.place && (
-                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-bronze-dark">
+                    <span className="inline-flex shrink-0 items-center gap-1.5 text-xs uppercase tracking-[0.18em] text-brand-dark">
                       <MapPin size={13} /> {r.place}
                     </span>
                   )}
@@ -69,7 +69,7 @@ export default function Career({ onChooseType }) {
             <ol data-career-steps className="mt-8 space-y-8">
               {careers.steps.map((s, i) => (
                 <li key={s.t} data-career-step className="grid grid-cols-[3rem_1fr] gap-4">
-                  <span className="font-display text-3xl italic leading-none text-bronze-dark">0{i + 1}</span>
+                  <span className="font-display text-3xl italic leading-none text-brand-dark">0{i + 1}</span>
                   <span>
                     <span className="block font-display text-2xl leading-tight">{s.t}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-charcoal/60">{s.d}</span>

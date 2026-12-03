@@ -4,6 +4,7 @@ import { gsap, prefersReducedMotion, useGsap } from "../../lib/motion";
 import { doctorConsultUrl, productEnquiryUrl } from "../../lib/whatsapp";
 import { productVars } from "../../data/products";
 import DoctorNote from "../ui/DoctorNote";
+import ProductShot from "../ui/ProductShot";
 import { doctor, site } from "../../data/site";
 
 export default function ProductDialog({ product, initialPack = 0, onClose }) {
@@ -69,45 +70,40 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
       <div
         data-dlg-sheet
         data-lenis-prevent
-        className="relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-t-[32px] bg-[var(--p-deep)] text-ivory sm:rounded-[32px] lg:grid-cols-2"
+        className="relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-t-[32px] bg-paper text-charcoal sm:rounded-[32px] lg:grid-cols-2"
       >
         <button
           ref={closeBtn}
           type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-ivory/25 bg-black/20 text-ivory backdrop-blur transition-colors hover:bg-ivory hover:text-charcoal"
+          className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-sandstone bg-paper/90 text-charcoal backdrop-blur transition-colors hover:bg-charcoal hover:text-white"
         >
           <X size={18} />
           <span className="sr-only">Close</span>
         </button>
 
-        <div className="relative min-h-[360px] overflow-hidden lg:min-h-[620px]">
-          <img
+        <div className="relative flex min-h-[340px] items-center justify-center bg-[var(--p-tint)] p-10 sm:min-h-[420px] lg:min-h-[620px] lg:p-14">
+          <ProductShot
             key={current.image}
             src={current.image}
-            alt={`${product.name}${current.label ? ` — ${current.label}` : ""}${product.concept ? " (concept visual)" : ""}`}
-            className="absolute inset-0 h-full w-full animate-[fade-up_0.8s_cubic-bezier(0.22,1,0.36,1)] object-cover"
-            style={{ objectPosition: "50% 72%" }}
+            alt={`${product.name}${current.label ? ` — ${current.label}` : ""}`}
+            eager
+            className="h-[280px] w-full animate-[fade-up_0.8s_cubic-bezier(0.22,1,0.36,1)] sm:h-[360px] lg:h-[480px]"
           />
-          {product.concept && (
-            <p className="absolute bottom-5 left-5 rounded-full border border-ivory/15 bg-black/30 px-3 py-1.5 text-[10px] tracking-wide text-ivory/70 backdrop-blur">
-              {site.conceptNote}
-            </p>
-          )}
         </div>
 
         <div className="space-y-8 p-7 sm:p-12">
           <div data-dlg-item>
-            <p className="label text-[color:var(--p-accent)]">{product.category}</p>
-            <h2 id="dlg-title" className="mt-4 font-display text-4xl font-light leading-tight text-ivory sm:text-5xl">
+            <p className="label text-[color:var(--p-deep)]">{product.category}</p>
+            <h2 id="dlg-title" className="mt-4 font-display text-4xl font-light leading-tight text-charcoal sm:text-5xl">
               {product.name}
             </h2>
-            {product.line && <p className="mt-3 font-display text-xl italic text-[color:var(--p-accent)]">{product.line}</p>}
+            {product.line && <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">{product.line}</p>}
           </div>
 
           {product.packs.length > 1 && (
             <div data-dlg-item>
-              <p className="label text-ivory/40">Available packs</p>
+              <p className="label text-charcoal/45">Available packs</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.packs.map((p, i) => (
                   <button
@@ -117,8 +113,8 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
                     aria-pressed={i === pack}
                     className={`rounded-full border px-4 py-2 text-xs transition-colors ${
                       i === pack
-                        ? "border-[color:var(--p-accent)] bg-[var(--p-accent)] text-charcoal"
-                        : "border-ivory/15 text-ivory/80 hover:border-ivory/40"
+                        ? "border-[color:var(--p-deep)] bg-[var(--p-deep)] text-white"
+                        : "border-sandstone text-charcoal/80 hover:border-[color:var(--p-accent)]"
                     }`}
                   >
                     {p.label || `Pack ${i + 1}`}
@@ -129,11 +125,11 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
           )}
 
           {rows.length > 0 ? (
-            <dl data-dlg-item className="divide-y divide-ivory/10 border-y border-ivory/10">
+            <dl data-dlg-item className="divide-y divide-sandstone border-y border-sandstone">
               {rows.map(([k, v]) => (
                 <div key={k} className="grid gap-2 py-4 sm:grid-cols-[140px_1fr]">
-                  <dt className="label pt-0.5 text-ivory/40">{k}</dt>
-                  <dd className="text-[15px] leading-relaxed text-ivory/85">{v}</dd>
+                  <dt className="label pt-0.5 text-charcoal/45">{k}</dt>
+                  <dd className="text-[15px] leading-relaxed text-charcoal/85">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -149,10 +145,10 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
                 href={productEnquiryUrl(product.name, current.label)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-ivory py-2 pl-6 pr-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal transition-colors hover:bg-[var(--p-accent)]"
+                className="group inline-flex items-center gap-3 rounded-full bg-[var(--p-deep)] py-2 pl-6 pr-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-charcoal"
               >
                 Enquire on WhatsApp
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--p-deep)] text-[color:var(--p-accent)] transition-transform duration-500 group-hover:rotate-45">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[color:var(--p-deep)] transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight size={15} />
                 </span>
               </a>
@@ -162,13 +158,13 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
                   href={doctorConsultUrl(product.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-accent)] underline decoration-ivory/30 underline-offset-8 transition-colors hover:text-ivory"
+                  className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-deep)] underline decoration-sandstone underline-offset-8 transition-colors hover:text-charcoal"
                 >
                   Ask our doctor{doctor.free ? " — free" : ""}
                 </a>
               )}
             </div>
-            <p className="text-xs leading-relaxed text-ivory/50">{site.disclaimer}</p>
+            <p className="text-xs leading-relaxed text-charcoal/55">{site.disclaimer}</p>
           </div>
         </div>
       </div>

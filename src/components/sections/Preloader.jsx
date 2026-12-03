@@ -46,7 +46,7 @@ export default function Preloader() {
       style={{ clipPath: "inset(0 0 0 0)" }}
       aria-hidden="true"
     >
-      <div data-pre-inner className="flex flex-col items-center text-bronze-dark">
+      <div data-pre-inner className="flex flex-col items-center text-brand-dark">
         <Crest className="h-24 w-24 sm:h-28 sm:w-28" />
         <p data-pre-word className="mt-8 flex overflow-hidden font-display text-3xl font-light tracking-[0.3em] text-charcoal sm:text-4xl">
           {site.brand.toUpperCase().split("").map((c, i) => (
@@ -56,7 +56,7 @@ export default function Preloader() {
           ))}
         </p>
         <span data-pre-line className="hairline mt-6 block w-56" />
-        <p className="mt-5 font-deva text-lg text-bronze-dark/80">{site.sanskrit}</p>
+        <p className="mt-5 font-deva text-lg text-brand-dark/80">{site.sanskrit}</p>
       </div>
     </div>
   );

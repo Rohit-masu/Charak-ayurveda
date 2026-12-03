@@ -119,11 +119,11 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
           }`}
         >
           <nav className="shell flex h-20 items-center justify-between" aria-label="Primary">
-            <a href="#top" onClick={(e) => go(e, "#top")} className="flex items-center gap-3 text-bronze">
+            <a href="#top" onClick={(e) => go(e, "#top")} className="flex items-center gap-3 text-brand">
               <Crest className="h-10 w-10" />
               <span className="leading-none">
                 <span className="block font-display text-[19px] tracking-[0.22em] text-charcoal">CHARAK</span>
-                <span className="label mt-1 block text-[8.5px] text-bronze-dark">Ayurveda</span>
+                <span className="label mt-1 block text-[8.5px] text-brand-dark">Ayurveda</span>
               </span>
             </a>
 
@@ -143,10 +143,10 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
                     >
                       {item.label}
                       {item.menu && (
-                        <ChevronDown size={13} className={`text-bronze-dark transition-transform duration-500 ${active ? "rotate-180" : ""}`} />
+                        <ChevronDown size={13} className={`text-brand-dark transition-transform duration-500 ${active ? "rotate-180" : ""}`} />
                       )}
                       <span
-                        className={`absolute inset-x-0 bottom-6 h-px origin-right bg-bronze transition-transform duration-500 ease-lux group-hover:origin-left group-hover:scale-x-100 ${
+                        className={`absolute inset-x-0 bottom-6 h-px origin-right bg-brand transition-transform duration-500 ease-lux group-hover:origin-left group-hover:scale-x-100 ${
                           active ? "scale-x-100" : "scale-x-0"
                         }`}
                       />
@@ -214,7 +214,7 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
                 onClick={(e) => go(e, item.href)}
                 className="flex items-baseline gap-4 font-display text-[10.5vw] font-light leading-[1.1] text-charcoal sm:text-6xl"
               >
-                <span className="font-sans text-xs text-bronze-dark">0{i + 1}</span>
+                <span className="font-sans text-xs text-brand-dark">0{i + 1}</span>
                 {item.label}
               </a>
             </li>
