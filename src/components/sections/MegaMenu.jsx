@@ -75,7 +75,7 @@ export default function MegaMenu({ active, onGo, onOpenProduct, onChooseType }) 
                   onClick={() => onChooseType(a.type)}
                   className="group/aud flex h-full w-full flex-col rounded-3xl border border-charcoal/10 p-6 text-left transition-colors duration-500 hover:border-brand/50 hover:bg-sand"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-full border border-brand/40 text-brand-dark transition-colors duration-500 group-hover/aud:bg-charcoal group-hover/aud:text-brand">
+                  <span className="grid h-12 w-12 place-items-center rounded-full border border-brand/40 text-brand-dark transition-colors duration-500 group-hover/aud:bg-forest group-hover/aud:text-brand">
                     <Icon size={20} strokeWidth={1.3} />
                   </span>
                   <span className="mt-6 font-display text-2xl leading-tight text-charcoal">{a.who}</span>

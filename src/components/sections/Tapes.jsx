@@ -19,7 +19,7 @@ export default function Tapes() {
         direction={-1}
         baseSpeed={30}
         separator={<Star className="text-brand-light/70" />}
-        className="absolute left-[-5%] top-1/2 w-[110%] -translate-y-1/2 rotate-[3deg] border-y border-brand/25 bg-charcoal py-3 font-display text-xl italic text-ivory/75 sm:text-2xl"
+        className="absolute left-[-5%] top-1/2 w-[110%] -translate-y-1/2 rotate-[3deg] border-y border-brand/25 bg-forest py-3 font-display text-xl italic text-ivory/75 sm:text-2xl"
       />
       <ScrollVelocity
         items={front}

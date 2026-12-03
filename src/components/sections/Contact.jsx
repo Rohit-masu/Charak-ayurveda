@@ -61,7 +61,7 @@ export default function Contact({ type, onTypeChange }) {
         <div className="lg:col-span-5">
           <p className="label text-brand-dark">Chapter 06 — Connect With Us</p>
           <SplitText className="display mt-8 text-[clamp(3.4rem,7vw,7.5rem)]">
-            Let&rsquo;s <em className="font-normal italic text-brand-dark">talk.</em>
+            Let&rsquo;s <em className="font-normal italic text-gold-dark">talk.</em>
           </SplitText>
           <p className="mt-8 max-w-sm text-[15px] leading-relaxed text-charcoal/60">
             Whether you are a doctor, a chemist, a distributor, a customer or applying to join our team, write to us and our team will respond.
@@ -104,7 +104,7 @@ export default function Contact({ type, onTypeChange }) {
                 <label
                   key={t}
                   className={`cursor-pointer rounded-full border px-4 py-2.5 text-[13px] transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-1 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-brand ${
-                    t === type ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/15 text-charcoal/70 hover:border-charcoal/40"
+                    t === type ? "border-charcoal bg-forest text-ivory" : "border-charcoal/15 text-charcoal/70 hover:border-charcoal/40"
                   }`}
                 >
                   <input type="radio" name="type" value={t} checked={t === type} onChange={() => onTypeChange(t)} className="sr-only" />
@@ -133,7 +133,7 @@ export default function Contact({ type, onTypeChange }) {
             <Magnet strength={0.2}>
               <button
                 type="submit"
-                className="group inline-flex h-14 items-center gap-3 whitespace-nowrap rounded-full bg-charcoal pl-7 pr-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-ivory transition-colors duration-500 hover:bg-graphite-light"
+                className="group inline-flex h-14 items-center gap-3 whitespace-nowrap rounded-full bg-forest pl-7 pr-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-ivory transition-colors duration-500 hover:bg-graphite-light"
               >
                 Continue on WhatsApp
                 <span className="grid h-10 w-10 place-items-center rounded-full bg-brand text-charcoal transition-transform duration-500 group-hover:rotate-45">

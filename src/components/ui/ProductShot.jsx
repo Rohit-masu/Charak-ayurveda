@@ -6,7 +6,7 @@ export default function ProductShot({ src, alt, className = "", imgClassName = "
       {shadow && (
         <span
           aria-hidden="true"
-          className="absolute bottom-[6%] left-1/2 h-[7%] w-[72%] -translate-x-1/2 rounded-[50%] bg-charcoal/20 blur-2xl"
+          className="absolute bottom-[6%] left-1/2 h-[7%] w-[72%] -translate-x-1/2 rounded-[50%] bg-forest/20 blur-2xl"
         />
       )}
       <img
@@ -15,7 +15,7 @@ export default function ProductShot({ src, alt, className = "", imgClassName = "
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         draggable="false"
-        className={`relative max-h-full max-w-full object-contain drop-shadow-[0_24px_28px_rgba(22,33,27,0.18)] ${imgClassName}`}
+        className={`relative h-full w-full object-contain drop-shadow-[0_24px_28px_rgba(22,33,27,0.18)] ${imgClassName}`}
       />
     </div>
   );

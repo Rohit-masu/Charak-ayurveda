@@ -45,9 +45,9 @@
   .display {
     @apply font-display font-light leading-[0.98] tracking-[-0.025em];
   }
-  /* Italic accent word on dark sections: flat light green, no sheen. */
+  /* Italic highlight word on dark sections: flat gold, no sheen. */
   .accent-text {
-    color: theme("colors.brand.light");
+    color: theme("colors.gold.light");
   }
   /* Arched frame for 4:5 boxes: elliptical radii keep the top a true semicircle and the bottom corners intact. */
   .arch {

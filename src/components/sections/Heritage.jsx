@@ -41,7 +41,7 @@ export default function Heritage() {
   });
 
   return (
-    <section ref={ref} id="heritage" className="relative bg-charcoal text-ivory">
+    <section ref={ref} id="heritage" className="relative bg-forest text-ivory">
       <div data-reveal className="relative h-[100svh] overflow-hidden">
         <p
           data-reveal-title
@@ -58,7 +58,7 @@ export default function Heritage() {
             className="h-full w-full object-cover"
             style={{ objectPosition: "65% 50%" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/55 to-charcoal/5" />
+          <div className="absolute inset-0 bg-gradient-to-t from-forest via-forest/55 to-forest/5" />
         </div>
         <div data-reveal-copy className="shell absolute inset-x-0 bottom-0 z-10 pb-16 sm:pb-24">
           <p className="label text-brand-light">Chapter 03 — Heritage</p>
@@ -90,14 +90,14 @@ export default function Heritage() {
             </div>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <Crest className="h-14 w-14 text-brand" />
+            <Crest className="h-16 w-16" />
             <SplitText className="display mt-8 text-[clamp(2.6rem,4.6vw,4.8rem)]">
               A classic, <em className="accent-text font-normal">carried forward.</em>
             </SplitText>
             <dl className="mt-12 space-y-0 border-t border-ivory/10">
               {craft.map((c, i) => (
                 <div key={c.k} data-craft-item className="grid grid-cols-[3rem_1fr] gap-4 border-b border-ivory/10 py-6">
-                  <dt className="font-display text-2xl italic text-brand">0{i + 1}</dt>
+                  <dt className="font-display text-2xl italic text-gold-light">0{i + 1}</dt>
                   <dd>
                     <span className="block font-display text-2xl text-ivory">{c.k}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-ivory/65">{c.v}</span>

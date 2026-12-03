@@ -102,7 +102,7 @@ export default function Privacy() {
           )}
           <p className="label text-brand-dark">{site.brand}</p>
           <h1 className="display mt-6 text-[clamp(2.8rem,6vw,5rem)]">
-            Privacy <em className="font-normal italic text-brand-dark">policy.</em>
+            Privacy <em className="font-normal italic text-gold-dark">policy.</em>
           </h1>
           <p className="mt-6 text-sm text-charcoal/55">Last updated: {legal.updated}</p>
 
@@ -123,7 +123,7 @@ export default function Privacy() {
         </div>
       </main>
 
-      <footer className="bg-charcoal py-8 text-ivory">
+      <footer className="bg-forest py-8 text-ivory">
         <div className="shell flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.2em] text-ivory/50">
           <span>
             © {year} {site.brand}

@@ -38,7 +38,7 @@ export default function Concerns({ onOpen }) {
       <div className="shell text-center">
         <p className="label text-brand-dark">Shop by concern</p>
         <SplitText className="display mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,4.6vw,4.6rem)] text-charcoal">
-          Ayurvedic wellness, <em className="font-normal italic text-brand-dark">by concern.</em>
+          Ayurvedic wellness, <em className="font-normal italic text-gold-dark">by concern.</em>
         </SplitText>
         <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/60">
           Find Charak Ayurveda formulations for the wellness needs that matter to you. More ranges are on the way.
@@ -60,7 +60,7 @@ export default function Concerns({ onOpen }) {
                   <span
                     className={`grid aspect-square w-28 place-items-center rounded-full outline-dashed outline-1 outline-offset-[5px] transition-[transform,outline-offset,background-color] duration-700 ease-lux sm:w-32 xl:w-[7.25rem] 2xl:w-32 ${
                       live
-                        ? "bg-charcoal text-brand-light outline-brand/70 group-hover:-translate-y-1.5 group-hover:bg-graphite-light group-hover:outline-offset-[9px]"
+                        ? "bg-forest text-brand-light outline-brand/70 group-hover:-translate-y-1.5 group-hover:bg-graphite-light group-hover:outline-offset-[9px]"
                         : "bg-sandstone/70 text-charcoal/45 outline-charcoal/15"
                     }`}
                   >

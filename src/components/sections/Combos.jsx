@@ -25,7 +25,7 @@ function ComboCard({ combo }) {
       data-combo
       className="group flex flex-col overflow-hidden rounded-[28px] border border-brand/25 bg-sand shadow-[0_30px_60px_-45px_rgba(22,33,27,0.4)] transition-[transform,border-color] duration-700 ease-lux hover:-translate-y-1.5 hover:border-brand/60"
     >
-      <div className="relative flex h-64 items-end justify-center gap-2 overflow-hidden bg-charcoal px-6 pb-6 pt-10">
+      <div className="relative flex h-64 items-end justify-center gap-2 overflow-hidden bg-forest px-6 pb-6 pt-10">
         <div
           aria-hidden="true"
           className="absolute inset-x-[15%] inset-y-[10%] rounded-full blur-2xl"
@@ -70,7 +70,7 @@ function ComboCard({ combo }) {
             href={comboEnquiryUrl(combo)}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/btn inline-flex h-11 items-center gap-2 rounded-full bg-charcoal pl-5 pr-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-500 hover:bg-brand hover:text-charcoal"
+            className="group/btn inline-flex h-11 items-center gap-2 rounded-full bg-forest pl-5 pr-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ivory transition-colors duration-500 hover:bg-brand hover:text-charcoal"
           >
             Order on WhatsApp
             <span className="grid h-8 w-8 place-items-center rounded-full bg-brand text-charcoal transition-transform duration-500 group-hover/btn:rotate-45">
@@ -103,7 +103,7 @@ export default function Combos() {
           <div className="lg:col-span-7">
             <p className="label text-brand-dark">Combos</p>
             <SplitText className="display mt-6 text-[clamp(2.6rem,5vw,5.2rem)] text-charcoal">
-              Better <em className="font-normal italic text-brand-dark">together.</em>
+              Better <em className="font-normal italic text-gold-dark">together.</em>
             </SplitText>
           </div>
           <p className="max-w-sm text-[15px] leading-relaxed text-charcoal/60 lg:col-span-4 lg:col-start-9">

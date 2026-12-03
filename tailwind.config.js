@@ -4,18 +4,19 @@ export default {
   theme: {
     extend: {
       colors: {
-        // v4 palette: clean white + deep green-black + controlled green accents, matched to the
-        // Rati Shakti packaging. Product colours live on each product's `theme` in src/data/products.js.
-        // Token names are semantic and kept from v3 so components did not need a rename sweep.
-        ivory: "#FAFBF9", // page background
-        paper: "#FFFFFF", // cards, inputs, dialogs
-        sand: "#F1F5F2", // alternate sections, soft cards
-        sandstone: "#D8E2DA", // borders, dividers
-        charcoal: "#16211B", // headings, body text, dark sections
-        graphite: { DEFAULT: "#1E2C24", light: "#2A3B31" },
-        onyx: "#0D1510",
-        stone: "#5E6B63", // captions (AA on white)
-        brand: { DEFAULT: "#4F9D6E", light: "#9ED3B0", dark: "#1E5E3A" }, // DEFAULT takes dark text; dark is for small text on light
+        // v4.1 palette: warm cream + light/mid green + gold highlights, taken from the Rati Shakti packs.
+        // Product card colours live on each pack's `theme` in src/data/products.js.
+        ivory: "#F8F4EC", // page background (cream)
+        paper: "#FFFDF8", // cards, inputs
+        sand: "#F0EADD", // alternate sections, soft cards
+        sandstone: "#E0D5C1", // borders, dividers
+        charcoal: "#1F2A22", // body text and headings (dark green-tinted ink)
+        forest: "#355F48", // dark sections and dark buttons (lighter than ink, never black)
+        graphite: { DEFAULT: "#3F6B53", light: "#4A7760" }, // raised cards on forest
+        onyx: "#2A4C39",
+        stone: "#5E6B63",
+        brand: { DEFAULT: "#5E9E74", light: "#A9D3B5", dark: "#2F6B47" }, // green UI accents; dark is for small text on cream
+        gold: { DEFAULT: "#C9A24A", light: "#E3C77E", dark: "#8E6B1F" }, // highlight words; dark on cream, light on forest
       },
       fontFamily: {
         display: ["'Fraunces Variable'", "Georgia", "serif"],

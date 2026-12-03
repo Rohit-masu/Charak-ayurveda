@@ -56,7 +56,7 @@ export default function Botanicals() {
             <SplitText className="display mt-8 text-[clamp(3rem,6.5vw,7rem)]">
               Read from
               <br />
-              <em className="font-normal italic text-brand-dark">the label.</em>
+              <em className="font-normal italic text-gold-dark">the label.</em>
             </SplitText>
           </div>
           <p className="self-end text-[15px] leading-relaxed text-charcoal/60 lg:col-span-4 lg:col-start-9">
@@ -76,7 +76,7 @@ export default function Botanicals() {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 origin-bottom scale-y-0 bg-charcoal transition-transform duration-700 ease-lux group-hover:scale-y-100"
+                  className="absolute inset-0 origin-bottom scale-y-0 bg-forest transition-transform duration-700 ease-lux group-hover:scale-y-100"
                 />
                 <span className="relative col-span-2 font-sans text-xs text-charcoal/40 transition-colors duration-500 group-hover:text-brand sm:col-span-1 sm:pl-4">
                   {String(i + 1).padStart(2, "0")}

@@ -20,14 +20,9 @@ export default function Preloader() {
     }
     window.lenis?.stop();
     const ctx = gsap.context(() => {
-      const paths = root.current.querySelectorAll("[data-draw]");
-      paths.forEach((p) => {
-        const len = p.getTotalLength();
-        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
-      });
       gsap
         .timeline({ onComplete: () => setDone(true) })
-        .to(paths, { strokeDashoffset: 0, duration: 1.6, stagger: 0.04, ease: "power2.inOut" })
+        .from("[data-pre-logo]", { scale: 0.6, opacity: 0, rotate: -25, duration: 1.4, ease: "expo.out" })
         .from("[data-pre-word] span", { yPercent: 120, stagger: 0.035, duration: 1 }, "-=0.9")
         .from("[data-pre-line]", { scaleX: 0, duration: 1.1, ease: "power3.inOut" }, "<")
         .to("[data-pre-inner]", { opacity: 0, y: -30, duration: 0.6, ease: "power2.in" }, "+=0.35")
@@ -47,7 +42,9 @@ export default function Preloader() {
       aria-hidden="true"
     >
       <div data-pre-inner className="flex flex-col items-center text-brand-dark">
-        <Crest className="h-24 w-24 sm:h-28 sm:w-28" />
+        <span data-pre-logo className="block">
+          <Crest className="h-24 w-24 sm:h-28 sm:w-28" />
+        </span>
         <p data-pre-word className="mt-8 flex overflow-hidden font-display text-3xl font-light tracking-[0.3em] text-charcoal sm:text-4xl">
           {site.brand.toUpperCase().split("").map((c, i) => (
             <span key={i} className="inline-block whitespace-pre">

@@ -24,7 +24,7 @@ export default function FloatingDoctor() {
       rel="noopener noreferrer"
       tabIndex={shown ? 0 : -1}
       aria-hidden={!shown}
-      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[70] inline-flex items-center gap-3 rounded-full border border-brand/40 bg-charcoal py-2 pl-2 pr-5 text-ivory shadow-[0_20px_40px_-12px_rgba(22,33,27,0.55)] transition-[opacity,transform] duration-500 ease-lux hover:bg-graphite-light sm:right-8 ${
+      className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[70] inline-flex items-center gap-3 rounded-full border border-brand/40 bg-forest py-2 pl-2 pr-5 text-ivory shadow-[0_20px_40px_-12px_rgba(22,33,27,0.55)] transition-[opacity,transform] duration-500 ease-lux hover:bg-graphite-light sm:right-8 ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >

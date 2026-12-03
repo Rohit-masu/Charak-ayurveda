@@ -5,7 +5,7 @@ import DoctorNote from "../ui/DoctorNote";
 import ProductShot from "../ui/ProductShot";
 import { gsap, prefersReducedMotion, useGsap } from "../../lib/motion";
 import { productEnquiryUrl } from "../../lib/whatsapp";
-import { coverImage, products, productVars } from "../../data/products";
+import { coverImage, products, productVars, themeFor } from "../../data/products";
 
 const words = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten"];
 const countWord = (n) => words[n] || String(n);
@@ -29,7 +29,7 @@ function IngredientOrbit({ items }) {
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `${50 + Math.cos(a) * 46}%`, top: `${50 + Math.sin(a) * 46}%` }}
             >
-              <span className="block animate-[spin-slow_60s_linear_infinite_reverse] whitespace-nowrap rounded-full border border-sandstone bg-paper/90 px-3 py-1.5 font-display text-sm italic text-[color:var(--p-deep)] backdrop-blur">
+              <span className="block animate-[spin-slow_60s_linear_infinite_reverse] whitespace-nowrap rounded-full border border-ivory/20 bg-black/50 px-3 py-1.5 font-display text-sm italic text-[color:var(--p-accent)] backdrop-blur">
                 {name}
               </span>
             </span>
@@ -40,7 +40,8 @@ function IngredientOrbit({ items }) {
   );
 }
 
-// One product, reusable for every entry in data/products.js: pack shot on a light stage, details beside it.
+// One product, reusable for every entry in data/products.js. Two-tone card: the pack shot on a light
+// stage, details on the pack's own deep colour. Switching packs re-themes the card.
 function ProductPanel({ product, index, total, onOpen }) {
   const [pack, setPack] = useState(0);
   const current = product.packs[pack];
@@ -49,11 +50,11 @@ function ProductPanel({ product, index, total, onOpen }) {
   return (
     <article
       data-panel
-      style={productVars(product)}
-      className="group/panel relative flex shrink-0 flex-col overflow-hidden rounded-[32px] border border-sandstone bg-paper text-charcoal shadow-[0_40px_80px_-60px_rgba(22,33,27,0.45)] lg:h-[80vh] lg:w-[min(86vw,1320px)] lg:flex-row"
+      style={productVars(product, pack)}
+      className="group/panel relative flex shrink-0 flex-col overflow-hidden rounded-[32px] bg-[var(--p-deep)] text-ivory shadow-[0_50px_90px_-50px_rgba(31,42,34,0.6)] transition-colors duration-700 lg:h-[80vh] lg:w-[min(86vw,1320px)] lg:flex-row"
     >
-      {/* pack stage */}
-      <div className="relative h-[360px] overflow-hidden bg-[var(--p-tint)] sm:h-[500px] lg:h-full lg:w-[54%]">
+      {/* light stage */}
+      <div className="relative h-[360px] overflow-hidden bg-[var(--p-tint)] transition-colors duration-700 sm:h-[480px] lg:h-full lg:w-[54%]">
         <div data-parallax className="absolute inset-0 p-8 sm:p-12 lg:p-16">
           <ProductShot
             key={current.image}
@@ -65,24 +66,32 @@ function ProductPanel({ product, index, total, onOpen }) {
         <IngredientOrbit items={product.ingredients} />
       </div>
 
-      {/* details */}
-      <div className="relative flex flex-1 flex-col justify-between gap-8 p-7 sm:p-10 lg:px-12 lg:py-10 [@media(min-width:1024px)_and_(max-height:820px)]:py-7">
-        <div>
+      {/* dark details */}
+      <div className="relative flex flex-1 flex-col justify-between gap-8 overflow-hidden p-7 sm:p-10 lg:px-12 lg:py-10 [@media(min-width:1024px)_and_(max-height:820px)]:py-7">
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-10 right-4 select-none font-display text-[16rem] font-light leading-none text-transparent"
+          style={{ WebkitTextStroke: "1px color-mix(in srgb, var(--p-accent) 25%, transparent)" }}
+        >
+          {product.numeral}
+        </span>
+
+        <div className="relative">
           <div className="flex items-center justify-between">
-            <p className="label text-[color:var(--p-deep)]">{product.category}</p>
+            <p className="label text-[color:var(--p-accent)]">{product.category}</p>
             {total > 1 && (
-              <p className="label text-charcoal/40">
+              <p className="label text-ivory/40">
                 0{index + 1} / 0{total}
               </p>
             )}
           </div>
-          <h3 className="mt-5 font-display text-[clamp(2.4rem,min(3.8vw,7vh),4.2rem)] font-light leading-[0.98] text-charcoal">{product.name}</h3>
-          {product.line && <p className="mt-4 max-w-md text-[15px] leading-relaxed text-charcoal/65 xl:text-base">{product.line}</p>}
+          <h3 className="mt-5 font-display text-[clamp(2.4rem,min(3.8vw,7vh),4.2rem)] font-light leading-[0.98] text-ivory">{product.name}</h3>
+          {product.line && <p className="mt-4 max-w-md font-display text-xl italic text-[color:var(--p-accent)]">{product.line}</p>}
 
           {product.labels.length > 0 && (
             <ul className="mt-6 flex flex-wrap gap-2">
               {product.labels.map((l) => (
-                <li key={l} className="rounded-full border border-sandstone px-3.5 py-1.5 text-[11px] tracking-wide text-charcoal/75">
+                <li key={l} className="rounded-full border border-ivory/15 px-3.5 py-1.5 text-[11px] tracking-wide text-ivory/75">
                   {l}
                 </li>
               ))}
@@ -91,19 +100,19 @@ function ProductPanel({ product, index, total, onOpen }) {
 
           {product.ingredients.length > 0 && (
             <div className="mt-7">
-              <p className="label text-charcoal/45">Ingredients</p>
-              <p className="mt-2 font-display text-lg leading-snug text-charcoal/90 xl:text-xl">{product.ingredients.join("  ·  ")}</p>
+              <p className="label text-ivory/45">Ingredients</p>
+              <p className="mt-2 font-display text-lg leading-snug text-ivory/90 xl:text-xl">{product.ingredients.join("  ·  ")}</p>
             </div>
           )}
 
           {!hasDetails && <DoctorNote product={product} className="mt-8 max-w-md" />}
         </div>
 
-        <div className="space-y-6">
+        <div className="relative space-y-6">
           {product.packs.length > 1 && (
             <div>
-              <p className="label text-charcoal/45">
-                Pack <span className="ml-2 normal-case tracking-normal text-charcoal/75">{current.label}</span>
+              <p className="label text-ivory/45">
+                Pack <span className="ml-2 normal-case tracking-normal text-ivory/80">{current.label}</span>
               </p>
               <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={`${product.name} packs`}>
                 {product.packs.map((p, i) => (
@@ -114,11 +123,12 @@ function ProductPanel({ product, index, total, onOpen }) {
                     aria-pressed={i === pack}
                     aria-label={p.label || `Pack ${i + 1}`}
                     title={p.label}
-                    className={`grid h-16 w-16 place-items-center rounded-2xl border bg-[var(--p-tint)] p-1.5 transition-all duration-500 ${
-                      i === pack ? "border-[color:var(--p-deep)] ring-1 ring-[color:var(--p-deep)]" : "border-sandstone hover:border-[color:var(--p-accent)]"
+                    style={{ backgroundColor: themeFor(product, i).tint }}
+                    className={`relative h-16 w-16 overflow-hidden rounded-2xl border-2 p-1.5 transition-all duration-500 ${
+                      i === pack ? "border-[color:var(--p-accent)]" : "border-transparent opacity-70 hover:opacity-100"
                     }`}
                   >
-                    <img src={p.image} alt="" loading="lazy" className="h-full w-full object-contain" />
+                    <img src={p.image} alt="" loading="lazy" className="block h-full w-full object-contain" />
                   </button>
                 ))}
               </div>
@@ -128,10 +138,10 @@ function ProductPanel({ product, index, total, onOpen }) {
             <button
               type="button"
               onClick={() => onOpen(product, pack)}
-              className="group inline-flex h-12 items-center gap-3 rounded-full bg-[var(--p-deep)] pl-6 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-white transition-colors duration-500 hover:bg-charcoal"
+              className="group inline-flex h-12 items-center gap-3 rounded-full bg-ivory pl-6 pr-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal transition-colors duration-500 hover:bg-[var(--p-accent)]"
             >
               View details
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[color:var(--p-deep)] transition-transform duration-500 group-hover:rotate-90">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--p-deep)] text-[color:var(--p-accent)] transition-transform duration-500 group-hover:rotate-90">
                 <Plus size={15} />
               </span>
             </button>
@@ -139,7 +149,7 @@ function ProductPanel({ product, index, total, onOpen }) {
               href={productEnquiryUrl(product.name, current.label)}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-deep)]"
+              className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-accent)]"
             >
               Enquire on WhatsApp
               <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -204,7 +214,7 @@ export default function Collection({ onOpen }) {
             <SplitText className="display mt-8 text-[clamp(3.2rem,6.4vw,7rem)] text-charcoal">
               {heading}
               <br />
-              <em className="font-normal italic text-brand-dark">One tradition.</em>
+              <em className="font-normal italic text-gold-dark">One tradition.</em>
             </SplitText>
           </div>
 
@@ -241,7 +251,7 @@ export default function Collection({ onOpen }) {
         ))}
       </div>
 
-      <div className="absolute bottom-8 left-14 right-14 hidden h-px bg-charcoal/10 lg:block">
+      <div className="absolute bottom-8 left-14 right-14 hidden h-px bg-forest/10 lg:block">
         <span data-progress className="block h-full origin-left scale-x-0 bg-brand" />
       </div>
     </section>

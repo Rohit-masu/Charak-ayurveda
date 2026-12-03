@@ -13,7 +13,7 @@ export default function Faq() {
         <div className="text-center">
           <p className="label text-brand-dark">Questions</p>
           <SplitText className="display mt-6 text-[clamp(2.4rem,4.4vw,4.4rem)] text-charcoal">
-            Frequently asked <em className="font-normal italic text-brand-dark">questions.</em>
+            Frequently asked <em className="font-normal italic text-gold-dark">questions.</em>
           </SplitText>
           <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-charcoal/60">{faqIntro}</p>
         </div>
@@ -36,7 +36,7 @@ export default function Faq() {
                     {f.q}
                     <span
                       className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors duration-500 ${
-                        isOpen ? "border-charcoal bg-charcoal text-ivory" : "border-charcoal/20 text-charcoal"
+                        isOpen ? "border-charcoal bg-forest text-ivory" : "border-charcoal/20 text-charcoal"
                       }`}
                     >
                       <Icon size={15} />

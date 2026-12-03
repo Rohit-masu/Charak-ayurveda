@@ -22,7 +22,7 @@ export default function WhyChoose() {
         <div className="text-center">
           <p className="label text-brand-dark">Why {site.brand}</p>
           <SplitText className="display mx-auto mt-6 max-w-4xl text-[clamp(2.4rem,4.6vw,4.6rem)] text-charcoal">
-            Why choose <em className="font-normal italic text-brand-dark">Charak Ayurveda?</em>
+            Why choose <em className="font-normal italic text-gold-dark">Charak Ayurveda?</em>
           </SplitText>
           <p className="mx-auto mt-5 max-w-xl text-[15px] leading-relaxed text-charcoal/60">
             A classical Ayurvedic tradition, carried into a focused range made for everyday life.
@@ -38,7 +38,7 @@ export default function WhyChoose() {
                 data-reason
                 className="group rounded-[24px] border border-brand/25 bg-sand p-8 transition-[transform,border-color,box-shadow] duration-700 ease-lux hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_30px_50px_-35px_rgba(22,33,27,0.4)] sm:p-9"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full border border-brand/40 text-brand-dark transition-colors duration-500 group-hover:border-charcoal group-hover:bg-charcoal group-hover:text-brand-light">
+                <span className="grid h-14 w-14 place-items-center rounded-full border border-brand/40 text-brand-dark transition-colors duration-500 group-hover:border-charcoal group-hover:bg-forest group-hover:text-brand-light">
                   <Icon size={24} strokeWidth={1.3} />
                 </span>
                 <h3 className="mt-7 font-display text-[1.7rem] leading-tight text-charcoal">{r.title}</h3>

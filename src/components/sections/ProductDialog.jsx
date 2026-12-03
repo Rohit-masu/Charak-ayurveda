@@ -60,29 +60,29 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
   return (
     <div
       ref={root}
-      style={productVars(product)}
+      style={productVars(product, pack)}
       className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-labelledby="dlg-title"
     >
-      <div data-dlg-backdrop className="absolute inset-0 bg-charcoal/70 backdrop-blur-md" onClick={onClose} />
+      <div data-dlg-backdrop className="absolute inset-0 bg-forest/70 backdrop-blur-md" onClick={onClose} />
       <div
         data-dlg-sheet
         data-lenis-prevent
-        className="relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-t-[32px] bg-paper text-charcoal sm:rounded-[32px] lg:grid-cols-2"
+        className="relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-t-[32px] bg-[var(--p-deep)] text-ivory transition-colors duration-700 sm:rounded-[32px] lg:grid-cols-2"
       >
         <button
           ref={closeBtn}
           type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-sandstone bg-paper/90 text-charcoal backdrop-blur transition-colors hover:bg-charcoal hover:text-white"
+          className="absolute right-5 top-5 z-20 grid h-11 w-11 place-items-center rounded-full border border-charcoal/15 bg-paper/80 text-charcoal backdrop-blur transition-colors hover:bg-charcoal hover:text-ivory"
         >
           <X size={18} />
           <span className="sr-only">Close</span>
         </button>
 
-        <div className="relative flex min-h-[340px] items-center justify-center bg-[var(--p-tint)] p-10 sm:min-h-[420px] lg:min-h-[620px] lg:p-14">
+        <div className="relative flex min-h-[340px] items-center justify-center bg-[var(--p-tint)] p-10 transition-colors duration-700 sm:min-h-[420px] lg:min-h-[620px] lg:p-14">
           <ProductShot
             key={current.image}
             src={current.image}
@@ -94,16 +94,16 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
 
         <div className="space-y-8 p-7 sm:p-12">
           <div data-dlg-item>
-            <p className="label text-[color:var(--p-deep)]">{product.category}</p>
-            <h2 id="dlg-title" className="mt-4 font-display text-4xl font-light leading-tight text-charcoal sm:text-5xl">
+            <p className="label text-[color:var(--p-accent)]">{product.category}</p>
+            <h2 id="dlg-title" className="mt-4 font-display text-4xl font-light leading-tight text-ivory sm:text-5xl">
               {product.name}
             </h2>
-            {product.line && <p className="mt-3 text-[15px] leading-relaxed text-charcoal/65">{product.line}</p>}
+            {product.line && <p className="mt-3 font-display text-xl italic text-[color:var(--p-accent)]">{product.line}</p>}
           </div>
 
           {product.packs.length > 1 && (
             <div data-dlg-item>
-              <p className="label text-charcoal/45">Available packs</p>
+              <p className="label text-ivory/45">Available packs</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {product.packs.map((p, i) => (
                   <button
@@ -113,8 +113,8 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
                     aria-pressed={i === pack}
                     className={`rounded-full border px-4 py-2 text-xs transition-colors ${
                       i === pack
-                        ? "border-[color:var(--p-deep)] bg-[var(--p-deep)] text-white"
-                        : "border-sandstone text-charcoal/80 hover:border-[color:var(--p-accent)]"
+                        ? "border-[color:var(--p-accent)] bg-[var(--p-accent)] text-charcoal"
+                        : "border-ivory/15 text-ivory/80 hover:border-ivory/40"
                     }`}
                   >
                     {p.label || `Pack ${i + 1}`}
@@ -125,11 +125,11 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
           )}
 
           {rows.length > 0 ? (
-            <dl data-dlg-item className="divide-y divide-sandstone border-y border-sandstone">
+            <dl data-dlg-item className="divide-y divide-ivory/10 border-y border-ivory/10">
               {rows.map(([k, v]) => (
                 <div key={k} className="grid gap-2 py-4 sm:grid-cols-[140px_1fr]">
-                  <dt className="label pt-0.5 text-charcoal/45">{k}</dt>
-                  <dd className="text-[15px] leading-relaxed text-charcoal/85">{v}</dd>
+                  <dt className="label pt-0.5 text-ivory/45">{k}</dt>
+                  <dd className="text-[15px] leading-relaxed text-ivory/85">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -145,10 +145,10 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
                 href={productEnquiryUrl(product.name, current.label)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-[var(--p-deep)] py-2 pl-6 pr-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-charcoal"
+                className="group inline-flex items-center gap-3 rounded-full bg-ivory py-2 pl-6 pr-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal transition-colors hover:bg-[var(--p-accent)]"
               >
                 Enquire on WhatsApp
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-[color:var(--p-deep)] transition-transform duration-500 group-hover:rotate-45">
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--p-deep)] text-[color:var(--p-accent)] transition-transform duration-500 group-hover:rotate-45">
                   <ArrowUpRight size={15} />
                 </span>
               </a>
@@ -158,13 +158,13 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
                   href={doctorConsultUrl(product.name)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-deep)] underline decoration-sandstone underline-offset-8 transition-colors hover:text-charcoal"
+                  className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-accent)] underline decoration-ivory/30 underline-offset-8 transition-colors hover:text-ivory"
                 >
                   Ask our doctor{doctor.free ? " — free" : ""}
                 </a>
               )}
             </div>
-            <p className="text-xs leading-relaxed text-charcoal/55">{site.disclaimer}</p>
+            <p className="text-xs leading-relaxed text-ivory/50">{site.disclaimer}</p>
           </div>
         </div>
       </div>

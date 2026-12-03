@@ -35,7 +35,7 @@ export default function Career({ onChooseType }) {
           <SplitText className="display mt-8 text-[clamp(3rem,6vw,6.4rem)] text-charcoal">
             Grow with
             <br />
-            <em className="font-normal italic text-brand-dark">Charak Ayurveda.</em>
+            <em className="font-normal italic text-gold-dark">Charak Ayurveda.</em>
           </SplitText>
           <p className="mt-8 max-w-md text-[15px] leading-relaxed text-charcoal/65">{careers.intro}</p>
           <div className="mt-10">

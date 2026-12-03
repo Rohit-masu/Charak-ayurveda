@@ -33,7 +33,7 @@ export default function Professionals({ onChooseType }) {
   };
 
   return (
-    <section ref={ref} id="associate" className="relative overflow-hidden bg-charcoal py-28 text-ivory sm:py-40">
+    <section ref={ref} id="associate" className="relative overflow-hidden bg-forest py-28 text-ivory sm:py-40">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[620px] rounded-full opacity-60 blur-3xl"
@@ -42,7 +42,7 @@ export default function Professionals({ onChooseType }) {
       <div className="shell relative">
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <p className="label text-brand">Chapter 05 — Associate</p>
+            <p className="label text-gold-light">Chapter 05 — Associate</p>
             <SplitText className="display mt-8 text-[clamp(3rem,6.2vw,6.8rem)]">
               For doctors, chemists
               <br />
@@ -67,7 +67,7 @@ export default function Professionals({ onChooseType }) {
                 className="relative flex h-full min-h-[340px] w-full flex-col justify-between p-8 text-left sm:p-10"
               >
                 <div className="flex items-start justify-between">
-                  <span className="grid h-14 w-14 place-items-center rounded-full border border-brand/30 text-brand transition-colors duration-500 group-hover:bg-brand group-hover:text-charcoal">
+                  <span className="grid h-14 w-14 place-items-center rounded-full border border-brand/30 text-gold-light transition-colors duration-500 group-hover:bg-brand group-hover:text-charcoal">
                     <Icon size={22} strokeWidth={1.3} />
                   </span>
                   <span className="font-display text-6xl font-light italic text-ivory/10">0{i + 1}</span>
@@ -75,7 +75,7 @@ export default function Professionals({ onChooseType }) {
                 <div>
                   <h3 className="font-display text-3xl leading-tight text-ivory">{who}</h3>
                   <p className="mt-4 text-sm leading-relaxed text-ivory/60">{text}</p>
-                  <span className="mt-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-brand">
+                  <span className="mt-8 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold-light">
                     Start an enquiry
                     <ArrowUpRight size={15} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>

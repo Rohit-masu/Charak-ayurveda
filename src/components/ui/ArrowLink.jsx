@@ -7,7 +7,7 @@ export default function ArrowLink({ href, children, variant = "brand", className
   const styles = {
     brand: "bg-brand text-charcoal",
     ghost: "border border-ivory/25 text-ivory",
-    dark: "bg-charcoal text-ivory",
+    dark: "bg-forest text-ivory",
   };
   const handle = (e) => {
     if (onClick) {
@@ -32,7 +32,7 @@ export default function ArrowLink({ href, children, variant = "brand", className
         />
         <span className={`relative transition-colors duration-500 ${variant === "brand" ? "" : "group-hover:text-charcoal"}`}>{children}</span>
         <span
-          className={`relative grid h-10 w-10 place-items-center rounded-full transition-transform duration-700 ease-lux group-hover:rotate-45 ${variant === "brand" ? "bg-charcoal text-brand" : "bg-brand text-charcoal group-hover:bg-charcoal group-hover:text-brand"}`}
+          className={`relative grid h-10 w-10 place-items-center rounded-full transition-transform duration-700 ease-lux group-hover:rotate-45 ${variant === "brand" ? "bg-forest text-gold-light" : "bg-brand text-charcoal group-hover:bg-forest group-hover:text-gold-light"}`}
         >
           <ArrowUpRight size={16} strokeWidth={1.6} />
         </span>

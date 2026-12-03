@@ -42,9 +42,9 @@ export default function Hero() {
           >
             The wisdom of
             <br />
-            Ayurveda, <em className="font-normal italic text-brand-dark">carried</em>
+            Ayurveda, <em className="font-normal italic text-gold-dark">carried</em>
             <br />
-            <em className="font-normal italic text-brand-dark">forward.</em>
+            <em className="font-normal italic text-gold-dark">forward.</em>
           </SplitText>
           <p data-hero-fade className="mt-6 max-w-md text-[15px] leading-relaxed text-charcoal/70">
             Ayurvedic formulations from Charak Ayurveda, a name taken from the Charaka Samhita. Our first, Rati Shakti, is available now —

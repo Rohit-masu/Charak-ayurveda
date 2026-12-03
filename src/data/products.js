@@ -8,6 +8,7 @@ import capsuleGreenWhite from "../assets/img/products/rati-shakti-capsule-green-
 import capsuleGreenAmber from "../assets/img/products/rati-shakti-capsule-green-amber.webp";
 import powderTub from "../assets/img/products/rati-shakti-powder-tub.webp";
 import powderJar from "../assets/img/products/rati-shakti-powder-jar.webp";
+import capsuleBox from "../assets/img/products/rati-shakti-capsule-box.webp";
 import manuscript from "../assets/img/v3/heritage-manuscript.webp";
 import craft from "../assets/img/v3/heritage-craft.webp";
 
@@ -15,16 +16,22 @@ export const images = { manuscript, craft };
 
 // Adding a product = one entry here plus its pack images. Nothing in the components changes.
 //
-// theme — the product's colours, exposed to components as CSS variables (see productVars below)
-//   deep:   buttons, rules and active states
-//   accent: small highlights (active pack border, chips)
+// Every product card is two-tone: a light stage for the pack shot and a dark details panel.
+// theme — colours exposed to components as CSS variables (see productVars below)
+//   deep:   the dark details panel (match the pack's main colour)
+//   accent: highlights on the deep colour (pack's foil/gold)
 //   tint:   the light stage behind the pack shot
 // packs — each pack shot is a transparent cut-out (WebP with alpha) of the real packaging;
 //         packs[0] is the product's cover image everywhere on the site.
+//         A pack may carry its own `theme`, which overrides the product theme while it is selected.
+// feature — optional single-carton cut-out used where one clean pack reads better (About section).
 //
 // Rati Shakti: the client is choosing between four packaging designs (source renders in
 // src/assets/rati_shakti/). All four are listed as packs until one is final; then delete the others.
 // Rati Shakti Women is off the site until it has real packaging; its v3 concept images are still in assets/img/v3.
+const greenPack = { deep: "#2B5E41", accent: "#E3C77E", tint: "#EEF1E6" };
+const redPack = { deep: "#2A1C17", accent: "#E5A85A", tint: "#F4EADF" };
+
 export const products = [
   {
     id: "rati-shakti-men",
@@ -35,12 +42,13 @@ export const products = [
     labels: [],
     ingredients: [],
     directions: "",
-    theme: { deep: "#1E5E3A", accent: "#4F9D6E", tint: "#EEF4EF" },
+    feature: capsuleBox,
+    theme: greenPack,
     packs: [
       { label: "Capsules — green & white", image: capsuleGreenWhite },
       { label: "Capsules — green & amber", image: capsuleGreenAmber },
-      { label: "Powder — tub", image: powderTub },
-      { label: "Powder — jar & box", image: powderJar },
+      { label: "Powder — tub", image: powderTub, theme: redPack },
+      { label: "Powder — jar & box", image: powderJar, theme: redPack },
     ],
   },
 ];
@@ -49,11 +57,12 @@ export const coverImage = (p) => p.packs[0].image;
 
 // Inline style that exposes a product's theme to Tailwind arbitrary values,
 // e.g. bg-[var(--p-deep)], text-[var(--p-accent)].
-export const productVars = (p) => ({
-  "--p-deep": p.theme.deep,
-  "--p-accent": p.theme.accent,
-  "--p-tint": p.theme.tint,
-});
+export const themeFor = (p, pack = 0) => ({ ...p.theme, ...(p.packs[pack]?.theme || {}) });
+
+export const productVars = (p, pack = 0) => {
+  const t = themeFor(p, pack);
+  return { "--p-deep": t.deep, "--p-accent": t.accent, "--p-tint": t.tint };
+};
 
 // "Shop by concern" circles (client's reference layout). `products` lists product ids from above.
 // A concern with no products shows "Coming soon". The whole section stays hidden until at least

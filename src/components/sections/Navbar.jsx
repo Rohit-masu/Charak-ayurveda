@@ -119,7 +119,7 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
           }`}
         >
           <nav className="shell flex h-20 items-center justify-between" aria-label="Primary">
-            <a href="#top" onClick={(e) => go(e, "#top")} className="flex items-center gap-3 text-brand">
+            <a href="#top" onClick={(e) => go(e, "#top")} className="flex items-center gap-3 text-gold-light">
               <Crest className="h-10 w-10" />
               <span className="leading-none">
                 <span className="block font-display text-[19px] tracking-[0.22em] text-charcoal">CHARAK</span>
@@ -160,7 +160,7 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
               <a
                 href="#connect"
                 onClick={(e) => go(e, "#connect")}
-                className="hidden rounded-full border border-charcoal/25 px-5 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-charcoal transition-colors duration-500 hover:bg-charcoal hover:text-ivory sm:inline-block lg:hidden xl:inline-block"
+                className="hidden rounded-full border border-charcoal/25 px-5 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-charcoal transition-colors duration-500 hover:bg-forest hover:text-ivory sm:inline-block lg:hidden xl:inline-block"
               >
                 Enquire
               </a>
@@ -194,7 +194,7 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
       </header>
 
       {mega && (
-        <div aria-hidden="true" className="fixed inset-0 z-40 hidden bg-charcoal/25 backdrop-blur-sm lg:block" onPointerEnter={closeMega} />
+        <div aria-hidden="true" className="fixed inset-0 z-40 hidden bg-forest/25 backdrop-blur-sm lg:block" onPointerEnter={closeMega} />
       )}
 
       <div
