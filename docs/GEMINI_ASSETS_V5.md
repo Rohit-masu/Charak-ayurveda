@@ -1,104 +1,170 @@
 # Gemini asset brief — Charak Ayurveda v5
 
 These images fill the sections that still use placeholders. Generate them in Gemini, rename each file exactly as
-listed, and drop it into `src/assets/img/v5/`. The code changes are small (one import per image), and they are
-listed against each asset.
+listed, and drop it into `src/assets/img/v5/`. We remove the ✦ watermark, crop, and convert to `.webp`. The
+code already looks for each file name: once the file is there, it shows up on the site with no code change.
 
-## Rules for every image
+## Status (4 Dec 2026)
+
+| Asset | Status |
+| --- | --- |
+| O1 offers-bg | ✅ Live on the Offers section |
+| C1–C8 concern tiles | ✅ Live on Shop by concern |
+| I1–I10 herbs | ⏳ 2 of 10 received (ashwagandha, kaunch-beej). Held back until all 10 arrive, so the grid stays consistent |
+| **H1–H4 hero banners** | ❌ **Needed: 4 images, with the real packs** |
+| **A1 about-story** | ❌ **Needed: 1 image, with the real pack** |
+
+Originals go in `src/assets/img/v5/source/` (gitignored). The processed `.webp` files sit in `src/assets/img/v5/`.
+
+---
+
+## Round 2: 5 images with the real product (hero × 4, About × 1)
+
+The current hero (cut-out packs on a separate background) looks pasted on. These 5 images are full photographs
+with the real packs **inside the scene**. They are made in Gemini's **image-editing mode**: upload the real pack
+photo, then paste the prompt.
+
+### How to make each one
+
+1. Start a new Gemini chat for each image, so one scene does not bleed into the next.
+2. Upload the real pack photo(s) listed for that image, from `src/assets/rati_shakti/`:
+   - `rati_gb.jpeg`: green capsule box and bottle
+   - `rati_gw.jpeg`: ivory capsule
+   - `rati_rb.jpeg`: black/red powder box and jar
+   - `rati_rw.jpeg`: white powder tub
+3. Paste the **product lock** line first, then the image's prompt.
+4. **Check the label before saving.** Zoom in and compare it letter by letter with the uploaded photo:
+   - Capsule: "Rati Shakti / CAPSULE / STRENGTH • ENERGY • VITALITY / AYURVEDIC SUPPLEMENT / 30 CAPSULES"
+   - Powder: "Rati Shakti / POWDER / 100 Gram", plus the same icons
+   - Crest logo, colours and borders the same
+
+   If any letter, colour or shape changed, say *"the packaging changed — keep it exactly like the uploaded
+   photo"* and regenerate. Do not keep an image with a wrong label.
+5. Save it with the file name given and drop it into `src/assets/img/v5/`.
+
+**Product lock (paste before every prompt):**
+> Use the uploaded product photo exactly as it is. Do not redraw, retype, recolour, resize or restyle the
+> packaging: every letter, colour, border, logo and graphic must stay identical to the photo. Only build the
+> scene around the products, with natural contact shadows and light that matches the scene.
+
+### Layout rules for the 4 hero banners (they must fit the slider)
+
+```
+ ┌──────────────────────────────────────────────────────────┐
+ │                         │                                │
+ │   LEFT 45 %             │        PRODUCTS                │
+ │   plain, empty,         │     centred ~70 % across,      │
+ │   same tone             │     ~55 % of frame height,     │
+ │   (website text         │     vertically centred         │
+ │    goes here)           │                                │
+ │                         │                                │
+ └──────────────────────────────────────────────────────────┘
+   16:9 landscape · keep products away from the top and bottom 15 %
+```
+
+- **Landscape 16:9**, as large as Gemini allows.
+- **Left 45%: plain and empty.** The heading, text and buttons sit on top of it. No props or bright light there.
+- **Products in the right half**, centred at about 70% across. Keep them well inside the frame. On mobile the
+  site shows a square crop of the right half, so nothing important may touch the right edge.
+- **Top and bottom 15% stay calm.** Wide screens crop them a little, and the slider dots sit at the bottom.
+- Same light and quality across all four, so the slider feels like one set.
+
+### H1 · Brand slide — `hero-brand.png` · upload `rati_gb.jpeg` + `rati_rb.jpeg`
+> Premium Ayurvedic product photograph, 16:9 landscape. The green Rati Shakti Capsule box with its amber bottle
+> and the black-and-red Rati Shakti Powder box with its jar, standing together as one group on a dark textured
+> black slate surface. The group sits in the right half of the frame, centred at about 70% across, about 55% of
+> the frame height. Behind and to the right of the products, softly out of focus: a few dried ashwagandha
+> roots, saffron strands and a small brass bowl. Warm golden rim light from the right, soft natural shadows. The
+> left 45% of the frame is plain dark slate fading to near-black, completely empty. No added text, no logos, no
+> watermark.
+
+### H2 · Capsule slide (light) — `hero-capsule.png` · upload `rati_gb.jpeg`
+> Premium Ayurvedic product photograph, 16:9 landscape, bright and fresh. The green Rati Shakti Capsule box with
+> its amber bottle beside it, standing on a warm cream travertine surface in front of a soft sage-green plaster
+> wall. The products sit in the right half, centred at about 70% across, about 55% of the frame height. Around
+> their base, sparingly: fresh neem sprigs, two ashwagandha roots and a few green cardamom pods. Soft morning
+> light from the left, gentle natural shadows, shallow depth of field. The left 45% is a calm, plain sage-cream
+> wall and surface, completely empty. No added text, no logos, no watermark.
+
+### H3 · Powder slide (royal) — `hero-powder.png` · upload `rati_rb.jpeg`
+> Premium Ayurvedic product photograph, 16:9 landscape, rich and moody. The black-and-red Rati Shakti Powder box
+> with its jar beside it, standing on a deep black slate surface. The products sit in the right half, centred at
+> about 70% across, about 55% of the frame height. Next to them: a small brass spoon of light-brown herbal
+> powder, a few saffron strands and two pieces of shilajit resin. Warm amber and deep red rim light from the
+> right. The left 45% is plain, very dark maroon-black, completely empty. No added text, no logos, no watermark.
+
+### H4 · Combo offers slide — `hero-offers.png` · upload all four: `rati_gb`, `rati_gw`, `rati_rb`, `rati_rw`
+> Premium Ayurvedic product photograph, 16:9 landscape. All four Rati Shakti packs from the uploaded photos —
+> the green capsule box and bottle, the ivory capsule pack, the black-and-red powder box and jar, and the white
+> powder tub — arranged as one neat gift group on dark emerald-green velvet over a walnut surface. The group
+> sits in the right half, centred at about 70% across, about 50% of the frame height. Leave clear space above
+> the group (a price badge goes there). Warm golden light from the right, a few dried herbs and a brass bowl
+> softly out of focus at the far right edge. The left 45% is plain, deep forest green, completely empty. No added
+> text, no logos, no watermark.
+
+If four packs at once keep coming out with wrong labels, use only `rati_gb` + `rati_rb` (capsule + powder).
+
+### A1 · About section photo — `about-story.png` · upload `rati_gb.jpeg`
+
+It fills the left half of the About card. That box is **portrait (about 4:5)** on desktop and **nearly square** on
+mobile, and a small "Since the Charaka Samhita" badge sits in its **top-left corner**.
+
+```
+ ┌──────────────────┐
+ │ [badge]   calm   │
+ │                  │
+ │  ┌────────────┐  │
+ │  │  products  │  │   everything important inside
+ │  │ + manuscr. │  │   the central square
+ │  └────────────┘  │
+ │                  │
+ └──────────────────┘
+   4:5 portrait
+```
+
+> Premium Ayurvedic still-life photograph, 4:5 portrait. The green Rati Shakti Capsule box with its amber bottle,
+> standing on a warm cream travertine table, slightly right of centre and a little below the middle. Just behind
+> and around them: a bundle of old palm-leaf manuscripts tied with jute string, a small brass mortar and pestle,
+> a few neem leaves, green cardamom pods and saffron strands. Keep the products and props together in the
+> centre of the frame, inside the central square, with comfortable space on all sides. The top-left corner is a
+> calm, plain cream plaster wall. Soft morning light from the left, gentle natural shadows, shallow depth of
+> field. No added text, no logos, no watermark.
+
+---
+
+## Rules for the other images (no product)
 
 1. **No text, no logos, no watermarks.** Crop out Gemini's ✦ corner mark if it appears.
-2. **Do not let Gemini draw the Rati Shakti packaging.** It gets the label wrong. Assets marked
-   *"empty space"* leave room for the real pack, which the code places on top. Assets marked *"with real pack"*
-   use Gemini's image-editing mode with the real photo uploaded (see A1).
-3. Same look across the set:
+2. Same look across the set:
    - Warm natural light from the left
    - Cream, emerald green and antique-gold palette
    - Real Ayurvedic props: ashwagandha roots, neem leaves, saffron, cardamom, brass mortar, palm-leaf manuscript
    - Premium editorial feel, shallow depth of field
-4. Export WebP (or high-quality JPG) at the exact size given. Keep the most important subject away from the edges.
 
-Real pack photos to upload as references: `src/assets/rati_shakti/rati_gb.jpeg` (green capsule),
-`rati_gw.jpeg` (ivory capsule), `rati_rb.jpeg` (black/red powder), `rati_rw.jpeg` (white tub).
+### O1 · Offers backdrop — `offers-bg` ✅ done
 
----
+### C1–C8 · Shop-by-concern tiles — `concern-<id>` ✅ done
 
-## Priority 1 — needed for the client demo
+### I1–I10 · Ingredient cards — `herb-<name>.png` · square
+Section: "Ten classical botanicals" grid. One per botanical. Still needed (8):
+`safed-musli`, `vidarikand`, `gokhru`, `shatavari`, `baheda`, `harad`, `amla`, `shilajit`.
+Already done: `ashwagandha`, `kaunch-beej`.
+> Top-down photo of [ingredient — safed musli roots / dried vidarikand slices / gokhru fruits / shatavari roots /
+> baheda fruits / harad fruits / fresh amla / shilajit resin] in a small brass bowl on a cream linen cloth, soft
+> daylight, same framing for the whole set, no text.
 
-### A1 · About section photo — `about-story.webp` · 1200×1400 (portrait)
-Section: About card, left half (`sections/Manifesto.jsx`). It replaces the manuscript placeholder.
-
-**Option A, recommended (with real pack).** Upload `rati_gb.jpeg`, then:
-> Place this exact product box and bottle, unchanged — keep every letter, colour and graphic of the packaging
-> exactly as in the photo — standing on a warm cream travertine table. Behind them, slightly out of focus: a
-> bundle of old palm-leaf manuscripts tied with jute string, a small brass mortar and pestle, a few neem leaves,
-> green cardamom pods and saffron strands scattered on the table. Soft morning light from the left, gentle
-> natural shadows, a cream plaster wall in the background. Portrait composition, products in the lower-left
-> third, premium Ayurvedic editorial photography, no added text.
-
-Check the result: the label must still read "Rati Shakti / CAPSULE / STRENGTH • ENERGY • VITALITY / 30 CAPSULES".
-If any letter changed, regenerate or use option B.
-
-**Option B (no pack):**
-> Portrait still life: a bundle of old palm-leaf Ayurvedic manuscripts tied with jute string on a warm cream
-> travertine table, a brass mortar and pestle, a few neem leaves, green cardamom pods and saffron strands. Soft
-> morning light from the left, cream plaster wall behind, shallow depth of field. Leave the lower-left third of
-> the table clear and evenly lit. Premium Ayurvedic editorial photography, no text, no products.
-
-### H1 · Hero backdrop, light — `hero-light.webp` · 1920×1000 · mobile `hero-light-m.webp` · 900×1200
-Section: hero slide 2 (capsule). Empty space.
-> Wide product-photography backdrop: warm cream travertine surface with a soft cream wall behind, morning light
-> from the left. A few ashwagandha roots, neem sprigs and saffron strands only along the far-right edge and the
-> top-right corner. The centre-right foreground is an empty, flat, evenly lit surface for placing products. Left
-> 40% of the frame is calm and plain (text goes there). Premium, minimal, no text, no products.
-
-Mobile: same, portrait, with the empty surface in the lower half and the plain area at the top.
-
-### H2 · Hero backdrop, dark green — `hero-emerald.webp` · 1920×1000 · mobile `hero-emerald-m.webp` · 900×1200
-Section: hero slide 1 (brand) or 4 (offers). Empty space.
-> Dark emerald-green velvet softly draped over a dark walnut surface, warm golden rim light from the right, a
-> brass mortar and a few dried herbs out of focus at the far right edge. The centre-right foreground is an empty
-> flat area for products. The left 40% is dark and plain for text. Luxurious, moody, premium Ayurvedic mood, no
-> text, no products.
-
-### H3 · Hero backdrop, royal powder — `hero-royal.webp` · 1920×1000 · mobile `hero-royal-m.webp` · 900×1200
-Section: hero slide 3 (powder). It replaces the plain maroon silk. Empty space.
-> Deep black slate surface with warm amber and red rim light, a few saffron strands, shilajit resin pieces and a
-> small brass spoon of herbal powder at the far right edge. The centre-right foreground is empty and flat for
-> products; the left 40% is dark and plain for text. Rich, premium, no text, no products.
-
----
-
-## Priority 2 — makes the page fuller (can follow after the demo)
-
-### O1 · Offers backdrop — `offers-bg.webp` · 1920×900
-Section: Offers & combos background.
-> Dark forest-green handmade paper texture with subtle antique-gold botanical line art (neem leaves, lotus
-> motifs) only around the edges, a calm empty centre. Flat, top-down, no text.
-
-### C1–C8 · Shop-by-concern tiles — `concern-<id>.webp` · 600×600
-Section: Shop by concern (it replaces the icon circles). One file per id:
-`vitality`, `digestive`, `joint`, `energy`, `balance`, `hair`, `kids`, `weight`.
-> Minimal Ayurvedic still life centred on a plain cream background, soft shadow, same light and framing across
-> the whole set, no text. Subject: [vitality: ashwagandha roots and a brass bowl / digestive: fennel seeds and
-> fresh ginger / joint: fresh turmeric roots / energy: brahmi leaves in a small bowl / balance: triphala fruits
-> (amla, harad, baheda) / hair: bhringraj leaves and a small oil bowl / kids: almonds, dates and a glass of milk /
-> weight: green tea leaves and a lemon slice].
-
-### I1–I10 · Ingredient cards — `herb-<name>.webp` · 500×500
-Section: "Ten classical botanicals" grid. One per botanical:
-`ashwagandha`, `kaunch-beej`, `safed-musli`, `vidarikand`, `gokhru`, `shatavari`, `baheda`, `harad`, `amla`, `shilajit`.
-> Top-down photo of [ingredient — ashwagandha root / kaunch beej seeds / safed musli roots / dried vidarikand
-> slices / gokhru fruits / shatavari roots / baheda fruits / harad fruits / fresh amla / shilajit resin] in a
-> small brass bowl on a cream linen cloth, soft daylight, same framing for the whole set, no text.
+Tip: upload `src/assets/img/v5/herb-ashwagandha.webp` as a style reference, so the bowl, cloth and framing match.
 
 ---
 
 ## Hand-over
 
-1. Put the files in `src/assets/img/v5/` with the names above. Send only the ones that are ready; each slot keeps
-   its current placeholder until its file arrives.
-2. Wiring, done by us:
-   - **A1** — import into `data/products.js → images.about` and use it in `Manifesto.jsx`.
-   - **H1–H3** — add to `images` and set `scene` on the slide in `data/home.js`. Mobile files go through a `<picture>` source.
-   - **O1** — background image on `sections/Offers.jsx`.
-   - **C / I** — add an `image` field to each concern and botanical in `data/products.js`. The cards show it when present.
+1. Drop the PNGs into `src/assets/img/v5/` with the names above. Send only the ones that are ready.
+2. We then:
+   - remove the watermark, crop and convert each to `.webp`;
+   - move the original to `source/`.
+3. The code picks each file up by name (`asset("hero-brand")` and so on in `data/home.js` and `data/products.js`):
+   - **H1–H4:** the slide shows the full banner. The website text stays real text on top of it. On mobile the
+     packs show as a square crop below the text. A slide without a banner keeps its current cut-out look.
+   - **A1:** it replaces the manuscript placeholder in the About card.
+   - **I1–I10:** they go live once all 10 are in.

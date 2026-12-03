@@ -1,5 +1,5 @@
 // Homepage content blocks. Each block is plain data so the admin panel can edit it later.
-import { offerMrp, offers } from "./products";
+import { asset, offerMrp, offers } from "./products";
 
 const bestSaving = Math.max(0, ...offers.map((o) => offerMrp(o) - o.price));
 
@@ -8,10 +8,13 @@ const bestSaving = Math.max(0, ...offers.map((o) => offerMrp(o) - o.price));
 // packs: product ids shown as transparent cut-outs (only products with a `cutout` image)
 // chips (optional): [{ icon, text, pos }] small floating facts around the packs — removed for now (client feedback)
 // dark: light text on a dark backdrop
+// image (optional): full Gemini banner with the real packs already in it (docs/GEMINI_ASSETS_V5.md, H1–H4).
+//   When present it replaces scene, watermark and the cut-outs; on mobile it shows cropped to a square below the text.
 export const heroSlides = [
   {
     id: "brand",
     dark: true,
+    image: asset("hero-brand"),
     scene: "slate",
     bg: "#151a17",
     label: "Charak Ayurveda · चरक आयुर्वेद",
@@ -23,6 +26,7 @@ export const heroSlides = [
   },
   {
     id: "capsule",
+    image: asset("hero-capsule"),
     bg: "radial-gradient(ellipse at 72% 50%, #F4F7EE 0%, #DCE7D3 55%, #C9DABF 100%)",
     watermark: "रति शक्ति",
     label: "New launch",
@@ -36,6 +40,7 @@ export const heroSlides = [
   {
     id: "powder",
     dark: true,
+    image: asset("hero-powder"),
     scene: "silk",
     bg: "#2a1418",
     label: "Rati Shakti Powder",
@@ -49,6 +54,7 @@ export const heroSlides = [
   {
     id: "offers",
     dark: true,
+    image: asset("hero-offers"),
     bg: "radial-gradient(ellipse at 70% 45%, #2F5A41 0%, #1F3A2B 55%, #142319 100%)",
     label: "Combo offers",
     title: bestSaving > 0 ? ["Save up to", `₹${bestSaving.toLocaleString("en-IN")} on combos.`] : ["Combo offers,", "now live."],

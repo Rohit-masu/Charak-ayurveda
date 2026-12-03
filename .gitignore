@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 *:Zone.Identifier
+
+# Original Gemini exports (large PNGs); the processed .webp files next to them are what the site uses
+src/assets/img/v5/source/

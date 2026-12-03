@@ -54,6 +54,38 @@ function Action({ action, primary, dark, onOpen }) {
   );
 }
 
+function Seal({ text, active }) {
+  if (!text) return null;
+  return (
+    <div
+      className={`absolute right-[4%] top-[2%] z-20 grid h-28 w-28 place-items-center rounded-full bg-gold-light text-center text-charcoal shadow-2xl sm:h-32 sm:w-32 ${
+        active ? "animate-[hero-zoom_0.9s_cubic-bezier(0.22,1,0.36,1)_0.5s_both]" : ""
+      }`}
+    >
+      <span className="absolute inset-1.5 rounded-full border border-dashed border-charcoal/30" />
+      <span className="font-display text-xl font-semibold leading-tight sm:text-2xl">{text}</span>
+    </div>
+  );
+}
+
+// Gemini banner with the packs already in it: full-bleed behind the slide on desktop (see Slide),
+// cropped to a square on the packs below the text on mobile. Desktop keeps an empty box here for the seal.
+function BannerVisual({ slide, active }) {
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[680px] lg:aspect-[5/4]">
+      <img
+        src={slide.image}
+        alt=""
+        aria-hidden="true"
+        loading={slide === heroSlides[0] ? "eager" : "lazy"}
+        className="absolute inset-0 h-full w-full rounded-[28px] object-cover lg:hidden"
+        style={{ objectPosition: "74% 50%" }}
+      />
+      <Seal text={slide.seal} active={active} />
+    </div>
+  );
+}
+
 // Transparent pack cut-outs standing on the backdrop, with floating fact chips around them.
 function Visual({ slide, active }) {
   const items = slide.packs.map(productById).filter((p) => p?.cutout);
@@ -94,16 +126,7 @@ function Visual({ slide, active }) {
         ))}
       </div>
 
-      {slide.seal && (
-        <div
-          className={`absolute right-[4%] top-[2%] grid h-28 w-28 place-items-center rounded-full bg-gold-light text-center text-charcoal shadow-2xl sm:h-32 sm:w-32 ${
-            active ? "animate-[hero-zoom_0.9s_cubic-bezier(0.22,1,0.36,1)_0.5s_both]" : ""
-          }`}
-        >
-          <span className="absolute inset-1.5 rounded-full border border-dashed border-charcoal/30" />
-          <span className="font-display text-xl font-semibold leading-tight sm:text-2xl">{slide.seal}</span>
-        </div>
-      )}
+      <Seal text={slide.seal} active={active} />
 
       {slide.chips?.map((c, i) => {
         const Icon = chipIcons[c.icon] || Leaf;
@@ -130,7 +153,8 @@ function Slide({ slide, active, onOpen }) {
   const priced = slide.showPrice && productById(slide.showPrice);
   const dark = slide.dark;
   const Heading = slide === heroSlides[0] ? "h1" : "h2";
-  const scene = slide.scene && images[slide.scene];
+  const banner = slide.image;
+  const scene = !banner && slide.scene && images[slide.scene];
   return (
     <div
       aria-hidden={!active}
@@ -150,7 +174,24 @@ function Slide({ slide, active, onOpen }) {
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
         </>
       )}
-      {slide.watermark && (
+      {banner && (
+        <>
+          <img
+            src={banner}
+            alt=""
+            aria-hidden="true"
+            loading={slide === heroSlides[0] ? "eager" : "lazy"}
+            className={`absolute inset-0 hidden h-full w-full object-cover lg:block ${active ? "animate-[ken-burns_14s_ease-out_both]" : ""}`}
+            style={{ objectPosition: "70% 50%" }}
+          />
+          {/* keeps the text side readable if the plain area of the banner is busier than asked for */}
+          <div
+            aria-hidden="true"
+            className={`absolute inset-0 hidden bg-gradient-to-r lg:block ${dark ? "from-black/55 via-black/15 to-transparent" : "from-white/55 via-white/10 to-transparent"}`}
+          />
+        </>
+      )}
+      {!banner && slide.watermark && (
         <p
           aria-hidden="true"
           className="pointer-events-none absolute -right-[4%] top-1/2 -translate-y-1/2 select-none whitespace-nowrap font-deva text-[22vw] leading-none text-forest/[0.06]"
@@ -185,7 +226,7 @@ function Slide({ slide, active, onOpen }) {
         </div>
 
         <div className="relative lg:col-span-6 xl:col-span-7">
-          <Visual slide={slide} active={active} />
+          {banner ? <BannerVisual slide={slide} active={active} /> : <Visual slide={slide} active={active} />}
         </div>
       </div>
     </div>

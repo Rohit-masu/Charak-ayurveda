@@ -1,6 +1,6 @@
 // Single source of truth for brand copy and contact details.
 // Always write the brand as "Charak Ayurveda" — never "Charak" on its own (client, Nov 2026).
-// Phone/WhatsApp and address confirmed by the client (Nov 2026). The email is still the v1 placeholder.
+// Phone/WhatsApp and address updated by the client (4 Dec 2026). The email is still the v1 placeholder.
 export const site = {
   brand: "Charak Ayurveda",
   sanskrit: "चरक आयुर्वेद",
@@ -21,14 +21,14 @@ export const legal = {
 };
 
 export const contact = {
-  whatsappNumber: "918860157142",
-  phoneDisplay: "+91 88601 57142",
-  phoneHref: "tel:+918860157142",
+  whatsappNumber: "919711654213",
+  phoneDisplay: "+91 97116 54213",
+  phoneHref: "tel:+919711654213",
   email: "care@charakayurveda.in",
-  address: "Nawada, New Delhi, India",
+  address: "2nd Floor, Plot No. 3, Sainik Vihar, Rajapur Khurd, Mohan Garden, New Delhi – 110059",
   hours: "Monday – Saturday, 9:00 AM – 6:00 PM",
-  // Leave empty until the client confirms the office location.
-  mapsUrl: "",
+  // Google Maps search for the address above; swap for the exact share link from Google Maps if the client has one.
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Plot No. 3, Sainik Vihar, Rajapur Khurd, Mohan Garden, New Delhi 110059"),
 };
 
 // "Ask our doctor" WhatsApp consultation. Client asked for a free BAMS consultation (Nov 2026).

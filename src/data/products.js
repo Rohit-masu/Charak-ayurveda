@@ -19,9 +19,24 @@ import slate from "../assets/img/v3/scene-men.webp";
 import silk from "../assets/img/v3/scene-women.webp";
 import manuscript from "../assets/img/v3/heritage-manuscript.webp";
 import craft from "../assets/img/v3/heritage-craft.webp";
+import offersBg from "../assets/img/v5/offers-bg.webp";
+// Shop-by-concern tiles (Gemini still lifes, watermark removed, 600×600).
+import cVitality from "../assets/img/v5/concern-vitality.webp";
+import cDigestive from "../assets/img/v5/concern-digestive.webp";
+import cJoint from "../assets/img/v5/concern-joint.webp";
+import cEnergy from "../assets/img/v5/concern-energy.webp";
+import cBalance from "../assets/img/v5/concern-balance.webp";
+import cHair from "../assets/img/v5/concern-hair.webp";
+import cKids from "../assets/img/v5/concern-kids.webp";
+import cWeight from "../assets/img/v5/concern-weight.webp";
 import { store } from "./store";
 
-export const images = { manuscript, craft, slate, silk };
+// Optional Gemini images: each is used automatically once its file exists in assets/img/v5/
+// (names and prompts in docs/GEMINI_ASSETS_V5.md). Missing files return null and the slot keeps its fallback.
+const v5 = import.meta.glob("../assets/img/v5/*.webp", { eager: true, import: "default" });
+export const asset = (name) => v5[`../assets/img/v5/${name}.webp`] ?? null;
+
+export const images = { manuscript, craft, slate, silk, offersBg, about: asset("about-story") };
 
 // As printed on the Rati Shakti packs.
 const capsuleIngredients = [
@@ -183,14 +198,14 @@ export const offerMrp = (offer) => offer.items.reduce((sum, id) => sum + (produc
 // "Shop by concern" tiles. `products` lists product ids. A concern with none shows "Coming soon".
 // Keep labels to general wellness areas; never name a disease or promise a result (Drugs & Magic Remedies Act).
 export const concerns = [
-  { id: "vitality", label: "Strength & Vitality", icon: "flame", products: products.map((p) => p.id) },
-  { id: "digestive", label: "Digestive Health", icon: "digestive", products: [] },
-  { id: "joint", label: "Joint Care", icon: "joint", products: [] },
-  { id: "energy", label: "Stress & Energy", icon: "energy", products: [] },
-  { id: "balance", label: "Body Balance", icon: "balance", products: [] },
-  { id: "hair", label: "Hair Care", icon: "hair", products: [] },
-  { id: "kids", label: "Kids Nutrition", icon: "kids", products: [] },
-  { id: "weight", label: "Weight Management", icon: "weight", products: [] },
+  { id: "vitality", label: "Strength & Vitality", icon: "flame", image: cVitality, products: products.map((p) => p.id) },
+  { id: "digestive", label: "Digestive Health", icon: "digestive", image: cDigestive, products: [] },
+  { id: "joint", label: "Joint Care", icon: "joint", image: cJoint, products: [] },
+  { id: "energy", label: "Stress & Energy", icon: "energy", image: cEnergy, products: [] },
+  { id: "balance", label: "Body Balance", icon: "balance", image: cBalance, products: [] },
+  { id: "hair", label: "Hair Care", icon: "hair", image: cHair, products: [] },
+  { id: "kids", label: "Kids Nutrition", icon: "kids", image: cKids, products: [] },
+  { id: "weight", label: "Weight Management", icon: "weight", image: cWeight, products: [] },
 ];
 
 export const minLiveConcerns = 0;

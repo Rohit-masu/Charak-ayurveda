@@ -4,7 +4,7 @@ import PackImage from "../store/PackImage";
 import { useCart } from "../../lib/cart";
 import { gstLabel, inr, percentOff } from "../../lib/price";
 import { gsap, prefersReducedMotion, useGsap } from "../../lib/motion";
-import { coverImage, fullName, offerMrp, offers, productById } from "../../data/products";
+import { coverImage, fullName, images, offerMrp, offers, productById } from "../../data/products";
 
 function OfferCard({ offer, featured }) {
   const { add } = useCart();
@@ -96,6 +96,9 @@ export default function Offers() {
 
   return (
     <section ref={ref} id="offers" className="relative overflow-hidden bg-forest py-20 text-ivory sm:py-28">
+      {/* forest paper with gold line art at the edges; the overlay keeps the centre calm behind the cards */}
+      <img src={images.offersBg} alt="" aria-hidden="true" loading="lazy" className="pointer-events-none absolute inset-0 h-full w-full object-cover" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(31,42,34,0.55),rgba(31,42,34,0.15)_75%)]" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-40 -top-40 h-[560px] w-[560px] rounded-full blur-3xl"

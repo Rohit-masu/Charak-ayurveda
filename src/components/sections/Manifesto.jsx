@@ -35,15 +35,15 @@ export default function Manifesto() {
           data-about-card
           className="group grid overflow-hidden rounded-[32px] bg-forest text-ivory shadow-[0_60px_90px_-60px_rgba(31,42,34,0.7)] lg:grid-cols-2"
         >
-          {/* photo half — placeholder until the Gemini "about" image (docs/GEMINI_ASSETS_V5.md, A1) arrives */}
+          {/* photo half — Gemini "about-story" (docs/GEMINI_ASSETS_V5.md, A1) once it exists, else the manuscript placeholder */}
           <div className="relative min-h-[380px] overflow-hidden sm:min-h-[460px] lg:min-h-[600px]">
             <img
-              src={images.manuscript}
+              src={images.about ?? images.manuscript}
               alt=""
               aria-hidden="true"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1800ms] ease-lux group-hover:scale-[1.06]"
-              style={{ objectPosition: "70% 50%" }}
+              style={{ objectPosition: images.about ? "50% 55%" : "70% 50%" }}
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-forest/40" />
             <div className="absolute left-5 top-5 flex items-center gap-3 rounded-full bg-ivory/90 py-1.5 pl-1.5 pr-4 text-charcoal shadow-lg backdrop-blur sm:left-7 sm:top-7">
