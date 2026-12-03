@@ -43,12 +43,12 @@ export const doctor = {
 
 // `menu` opens a hover mega-panel in the desktop navbar (keys handled in MegaMenu.jsx).
 export const nav = [
-  { label: "Home", href: "#top" },
+  { label: "Shop", href: "#products", menu: "products" },
+  { label: "Offers", href: "#offers" },
   { label: "About", href: "#about" },
-  { label: "Products", href: "#products", menu: "products" },
-  { label: "Career", href: "#career" },
   { label: "Associate", href: "#associate", menu: "associate" },
-  { label: "Connect With Us", href: "#connect" },
+  { label: "Career", href: "#career" },
+  { label: "Contact", href: "#connect" },
 ];
 
 export const enquiryTypes = [
@@ -110,8 +110,8 @@ export const reasons = [
   },
   {
     icon: "message",
-    title: "Order on WhatsApp",
-    text: "Message us with the product you want, and our team will confirm the price and availability.",
+    title: "Easy ordering",
+    text: "Add packs or combo offers to your cart and send the order to our team on WhatsApp in one tap.",
   },
   {
     icon: "scroll",
@@ -134,8 +134,12 @@ export const faqIntro = "What customers, doctors and trade partners usually ask 
 
 export const faqs = [
   {
-    q: "Can I buy Charak Ayurveda products on this website?",
-    a: "Orders are taken on WhatsApp. Message us with the product you want, and our team will confirm the price and availability, or tell you where the products are available near you.",
+    q: "How do I place an order?",
+    a: "Add products or a combo offer to your cart, then tap “Place order on WhatsApp”. Your order, with GST and the total, is sent to our team, who confirm delivery and payment with you.",
+  },
+  {
+    q: "Are prices inclusive of GST?",
+    a: "Product prices are shown before GST. The cart adds GST as a separate line so you can see the full total before you order.",
   },
   {
     q: "Where can I read the ingredients and directions?",

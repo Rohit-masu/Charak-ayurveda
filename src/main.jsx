@@ -5,6 +5,7 @@ import "@fontsource-variable/fraunces/opsz-italic.css";
 import "@fontsource-variable/manrope";
 import "@fontsource/tiro-devanagari-sanskrit/400.css";
 import App from "./App";
+import { CartProvider } from "./lib/cart";
 import Privacy from "./pages/Privacy";
 import "./index.css";
 
@@ -13,5 +14,13 @@ import "./index.css";
 const isPrivacy = window.location.pathname.replace(/\/+$/, "") === "/privacy";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>{isPrivacy ? <Privacy /> : <App />}</React.StrictMode>
+  <React.StrictMode>
+    {isPrivacy ? (
+      <Privacy />
+    ) : (
+      <CartProvider>
+        <App />
+      </CartProvider>
+    )}
+  </React.StrictMode>
 );

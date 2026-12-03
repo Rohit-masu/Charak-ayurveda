@@ -17,12 +17,15 @@ OS will not run on the other.
 | What | File |
 | --- | --- |
 | Brand copy, contact details, nav, FAQ, disclaimer | `src/data/site.js` |
-| Products, packs, ingredients, botanicals, combos, concerns | `src/data/products.js` |
-| A product's own colours (panel, accent, stage) | `theme` on the product in `src/data/products.js` |
+| Products, prices, ingredients, offers/combos, concerns, botanicals | `src/data/products.js` |
+| Default price, GST rate, GST inclusive/exclusive, announcement bar, trust strip | `src/data/store.js` |
+| Hero slides and About copy | `src/data/home.js` |
+| A product's own colours (card accent, stage tint) | `theme` on the product in `src/data/products.js` |
+| Real pack photos (originals) / processed web copies | `src/assets/rati_shakti/` / `src/assets/img/real/` |
 | Career openings and steps | `careers` in `src/data/site.js` |
 | Site colours (ivory / charcoal / bronze) and fonts | `tailwind.config.js` |
-| Product and section images (WebP) | `src/assets/img/v3/` — see `docs/GEMINI_ASSET_BRIEF.md` |
-| Hero herb-wheel centre photo | `images.heroDuo` in `src/data/products.js` |
+| Section images (WebP, placeholders) | `src/assets/img/v3/` — see `docs/GEMINI_ASSET_BRIEF.md` |
+| Store plan, cart and checkout notes | `docs/V5_STORE_PLAN.md` |
 | Navbar mega-menu panels | `menu` key on `nav` items in `src/data/site.js` |
 
 Page order lives in `src/App.jsx`. Reusable animation pieces (split text, scroll-velocity marquee,

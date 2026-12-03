@@ -3,7 +3,7 @@ import Crest from "../ui/Crest";
 import ArrowLink from "../ui/ArrowLink";
 import { gsap, prefersReducedMotion, scrollToHash, useGsap } from "../../lib/motion";
 import { contact, nav, site } from "../../data/site";
-import { products } from "../../data/products";
+import { fullName, products } from "../../data/products";
 
 const year = new Date().getFullYear();
 
@@ -28,9 +28,9 @@ export default function Footer({ onOpen }) {
       <div className="shell">
         <div className="flex flex-col justify-between gap-10 border-b border-ivory/10 pb-16 lg:flex-row lg:items-end">
           <p className="display max-w-2xl text-[clamp(2.4rem,4.6vw,4.6rem)]">
-            Bring the range to your <em className="accent-text font-normal">clinic or counter.</em>
+            Ayurveda, delivered <em className="accent-text font-normal">to your door.</em>
           </p>
-          <ArrowLink href="#connect">Send an enquiry</ArrowLink>
+          <ArrowLink href="#products">Shop now</ArrowLink>
         </div>
 
         <div className="grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-12">
@@ -52,12 +52,12 @@ export default function Footer({ onOpen }) {
             </ul>
           </nav>
           <div className="lg:col-span-3">
-            <p className="label text-ivory/35">The range</p>
+            <p className="label text-ivory/35">Shop</p>
             <ul className="mt-5 space-y-3">
               {products.map((p) => (
                 <li key={p.id}>
-                  <button type="button" onClick={() => onOpen(p, 0)} className="text-left text-sm text-ivory/75 transition-colors hover:text-gold-light">
-                    {p.name}
+                  <button type="button" onClick={() => onOpen(p)} className="text-left text-sm text-ivory/75 transition-colors hover:text-gold-light">
+                    {fullName(p)}
                   </button>
                 </li>
               ))}

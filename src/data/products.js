@@ -1,76 +1,189 @@
-// Product wording comes only from the client or from what is printed on the packs.
-// Do not add benefits, claims, ingredients, prices or certifications here unless the client supplies them.
-// Empty fields (line, labels, ingredients, directions) hide their UI.
+// Product catalogue. The shape below is what the Admin product API will return later, so swapping these arrays
+// for a fetch should not need component changes. Adding a product = one entry here plus its image.
 //
-// Static data for the public launch. The shape below is what the Admin product API will return later,
-// so swapping this array for a fetch should not need component changes.
-import capsuleGreenWhite from "../assets/img/products/rati-shakti-capsule-green-white.webp";
-import capsuleGreenAmber from "../assets/img/products/rati-shakti-capsule-green-amber.webp";
-import powderTub from "../assets/img/products/rati-shakti-powder-tub.webp";
-import powderJar from "../assets/img/products/rati-shakti-powder-jar.webp";
-import capsuleBox from "../assets/img/products/rati-shakti-capsule-box.webp";
+// Wording rules: description, highlights, ingredients and directions come only from what is printed on the pack
+// (or from the client). Never add claims such as "cure", "guaranteed" or performance promises.
+//
+// Images: real pack photos live in src/assets/rati_shakti/ (originals). The copies in src/assets/img/real/ have the
+// grey studio backdrop lifted to white and the generator watermark removed (see docs/V5_STORE_PLAN.md), so they
+// can sit on any tint with `mix-blend-multiply`.
+import capsuleEmerald from "../assets/img/real/rati-shakti-capsule-emerald.webp";
+import capsuleIvory from "../assets/img/real/rati-shakti-capsule-ivory.webp";
+import powderRoyal from "../assets/img/real/rati-shakti-powder-royal.webp";
+import powderTub from "../assets/img/real/rati-shakti-powder-tub.webp";
+// Transparent cut-outs (dark packs only — the white packs cannot be cut cleanly from a white backdrop).
+// These can sit on any background, including dark photos.
+import cutCapsuleEmerald from "../assets/img/real/cut-capsule-emerald.webp";
+import cutPowderRoyal from "../assets/img/real/cut-powder-royal.webp";
+import slate from "../assets/img/v3/scene-men.webp";
+import silk from "../assets/img/v3/scene-women.webp";
 import manuscript from "../assets/img/v3/heritage-manuscript.webp";
 import craft from "../assets/img/v3/heritage-craft.webp";
+import { store } from "./store";
 
-export const images = { manuscript, craft };
+export const images = { manuscript, craft, slate, silk };
 
-// Adding a product = one entry here plus its pack images. Nothing in the components changes.
-//
-// Every product card is two-tone: a light stage for the pack shot and a dark details panel.
-// theme — colours exposed to components as CSS variables (see productVars below)
-//   deep:   the dark details panel (match the pack's main colour)
-//   accent: highlights on the deep colour (pack's foil/gold)
-//   tint:   the light stage behind the pack shot
-// packs — each pack shot is a transparent cut-out (WebP with alpha) of the real packaging;
-//         packs[0] is the product's cover image everywhere on the site.
-//         A pack may carry its own `theme`, which overrides the product theme while it is selected.
-// feature — optional single-carton cut-out used where one clean pack reads better (About section).
-//
-// Rati Shakti: the client is choosing between four packaging designs (source renders in
-// src/assets/rati_shakti/). All four are listed as packs until one is final; then delete the others.
-// Rati Shakti Women is off the site until it has real packaging; its v3 concept images are still in assets/img/v3.
-const greenPack = { deep: "#2B5E41", accent: "#E3C77E", tint: "#EEF1E6" };
-const redPack = { deep: "#2A1C17", accent: "#E5A85A", tint: "#F4EADF" };
+// As printed on the Rati Shakti packs.
+const capsuleIngredients = [
+  "Ashwagandha (Withania somnifera) — 50 mg",
+  "Kaunch Beej (Mucuna pruriens) — 50 mg",
+  "Safed Musli (Chlorophytum borivilianum) — 50 mg",
+  "Vidarikand (Pueraria tuberosa) — 50 mg",
+  "Gokhru (Tribulus terrestris) — 50 mg",
+  "Shatavari (Asparagus racemosus) — 50 mg",
+  "Baheda (Terminalia bellirica) — 50 mg",
+  "Harad (Terminalia chebula) — 50 mg",
+  "Amla (Phyllanthus emblica) — 50 mg",
+  "Shilajit (Asphaltum punjabianum) — 50 mg",
+];
+const powderIngredients = [
+  "Ashwagandha (Withania somnifera) — 15 g",
+  "Kaunch Beej (Mucuna pruriens) — 12 g",
+  "Safed Musli (Chlorophytum borivilianum) — 10 g",
+  "Vidarikand (Pueraria tuberosa) — 12 g",
+  "Gokhru (Tribulus terrestris) — 12 g",
+  "Shatavari (Asparagus racemosus) — 10 g",
+  "Baheda (Terminalia bellirica) — 8 g",
+  "Harad (Terminalia chebula) — 6 g",
+  "Amla (Phyllanthus emblica) — 10 g",
+  "Shilajit (Asphaltum punjabianum) — 5 g",
+];
+const capsuleDirections = "Take one capsule daily with milk or water, approximately one hour after a meal.";
+const powderDirections = "Take one spoonful daily with milk or water, approximately one hour after a meal.";
+const capsuleHighlights = ["Strength", "Energy", "Vitality"];
+const powderHighlights = ["Strength", "Stamina", "Vitality"];
+
+// theme — card colours, exposed as CSS variables by productVars():
+//   deep: the pack's main colour, accent: its foil/gold, tint: the light stage behind the pack shot.
+const emerald = { deep: "#1F5A36", accent: "#E3C77E", tint: "#EEF2E7" };
+const ivoryGreen = { deep: "#2B5E41", accent: "#D9B25A", tint: "#F3F1EA" };
+const royal = { deep: "#1E1614", accent: "#E5A85A", tint: "#F5ECE4" };
+const tub = { deep: "#3A1A14", accent: "#F0B24A", tint: "#F6EFE8" };
+
+const base = {
+  brand: "Rati Shakti",
+  concerns: ["vitality"],
+  price: store.defaultPrice,
+  mrp: null, // set an MRP above the price to show a strike-through and "% off"
+  inStock: true,
+  faq: [],
+};
 
 export const products = [
   {
-    id: "rati-shakti-men",
-    numeral: "I",
-    name: "Rati Shakti",
-    category: "For men",
-    line: "An Ayurvedic formulation from Charak Ayurveda.",
-    labels: [],
-    ingredients: [],
-    directions: "",
-    feature: capsuleBox,
-    theme: greenPack,
-    packs: [
-      { label: "Capsules — green & white", image: capsuleGreenWhite },
-      { label: "Capsules — green & amber", image: capsuleGreenAmber },
-      { label: "Powder — tub", image: powderTub, theme: redPack },
-      { label: "Powder — jar & box", image: powderJar, theme: redPack },
-    ],
+    ...base,
+    id: "rati-shakti-capsule-emerald",
+    name: "Rati Shakti Capsule",
+    variant: "Emerald pack",
+    category: "Capsules",
+    size: "30 capsules",
+    badge: "New launch", // only badges that are true — no "Bestseller" until sales data backs it
+    tagline: "Strength · Energy · Vitality",
+    description:
+      "An Ayurvedic supplement from Charak Ayurveda in 500 mg hard gelatin capsules, made with ten classical botanicals including Ashwagandha, Safed Musli and Shilajit.",
+    highlights: capsuleHighlights,
+    ingredients: capsuleIngredients,
+    directions: capsuleDirections,
+    images: [capsuleEmerald],
+    cutout: cutCapsuleEmerald,
+    theme: emerald,
+  },
+  {
+    ...base,
+    id: "rati-shakti-capsule-ivory",
+    name: "Rati Shakti Capsule",
+    variant: "Ivory pack",
+    category: "Capsules",
+    size: "30 capsules",
+    badge: "New",
+    tagline: "Strength · Energy · Vitality",
+    description:
+      "The same Rati Shakti capsule formulation in the ivory-and-green pack: 500 mg hard gelatin capsules with ten classical Ayurvedic botanicals.",
+    highlights: capsuleHighlights,
+    ingredients: capsuleIngredients,
+    directions: capsuleDirections,
+    images: [capsuleIvory],
+    theme: ivoryGreen,
+  },
+  {
+    ...base,
+    id: "rati-shakti-powder-royal",
+    name: "Rati Shakti Powder",
+    variant: "Royal jar",
+    category: "Powder",
+    size: "100 g",
+    badge: "",
+    tagline: "Strength · Stamina · Vitality",
+    description:
+      "Rati Shakti in powder form — an Ayurvedic preparation of ten classical botanicals in a 100 g amber jar with its gift carton.",
+    highlights: powderHighlights,
+    ingredients: powderIngredients,
+    directions: powderDirections,
+    images: [powderRoyal],
+    cutout: cutPowderRoyal,
+    theme: royal,
+  },
+  {
+    ...base,
+    id: "rati-shakti-powder-tub",
+    name: "Rati Shakti Powder",
+    variant: "Family tub",
+    category: "Powder",
+    size: "100 g",
+    badge: "",
+    tagline: "Strength · Stamina · Vitality",
+    description:
+      "Rati Shakti powder in a sealed 100 g tub, with ten classical Ayurvedic botanicals including Ashwagandha, Kaunch Beej and Shilajit.",
+    highlights: powderHighlights,
+    ingredients: powderIngredients,
+    directions: powderDirections,
+    images: [powderTub],
+    theme: tub,
   },
 ];
 
-export const coverImage = (p) => p.packs[0].image;
+export const coverImage = (p) => p.images[0];
+export const fullName = (p) => (p.variant ? `${p.name} — ${p.variant}` : p.name);
+export const productById = (id) => products.find((p) => p.id === id);
+export const categories = ["All", ...new Set(products.map((p) => p.category))];
 
-// Inline style that exposes a product's theme to Tailwind arbitrary values,
-// e.g. bg-[var(--p-deep)], text-[var(--p-accent)].
-export const themeFor = (p, pack = 0) => ({ ...p.theme, ...(p.packs[pack]?.theme || {}) });
+export const productVars = (p) => ({ "--p-deep": p.theme.deep, "--p-accent": p.theme.accent, "--p-tint": p.theme.tint });
 
-export const productVars = (p, pack = 0) => {
-  const t = themeFor(p, pack);
-  return { "--p-deep": t.deep, "--p-accent": t.accent, "--p-tint": t.tint };
-};
+// Offers: combo packs sold as one cart line. `items` are product ids; `price` is the offer price before GST.
+// DEMO VALUES — confirm every offer and price with the client before launch. Later these come from the admin panel.
+export const offers = [
+  {
+    id: "offer-capsule-powder",
+    title: "Capsule + Powder duo",
+    tag: "Combo offer",
+    text: "One Rati Shakti Capsule and one Rati Shakti Powder, packed as one order.",
+    items: ["rati-shakti-capsule-emerald", "rati-shakti-powder-royal"],
+    price: 5400,
+  },
+  {
+    id: "offer-capsule-two",
+    title: "Two-month capsule pack",
+    tag: "Save more",
+    text: "Two packs of Rati Shakti Capsule (30 capsules each).",
+    items: ["rati-shakti-capsule-emerald", "rati-shakti-capsule-emerald"],
+    price: 5600,
+  },
+  {
+    id: "offer-complete-range",
+    title: "The complete range",
+    tag: "Best value",
+    text: "All four Rati Shakti packs — both capsule packs and both powder packs.",
+    items: ["rati-shakti-capsule-emerald", "rati-shakti-capsule-ivory", "rati-shakti-powder-royal", "rati-shakti-powder-tub"],
+    price: 10500,
+  },
+];
 
-// "Shop by concern" circles (client's reference layout). `products` lists product ids from above.
-// A concern with no products shows "Coming soon" and is not clickable — add ids here as new products arrive.
-// The section shows while at least `minLiveConcerns` concerns have products (0 = always show).
-// `icon` keys map to lucide icons in components/sections/Concerns.jsx.
+export const offerMrp = (offer) => offer.items.reduce((sum, id) => sum + (productById(id)?.price || 0), 0);
+
+// "Shop by concern" tiles. `products` lists product ids. A concern with none shows "Coming soon".
 // Keep labels to general wellness areas; never name a disease or promise a result (Drugs & Magic Remedies Act).
 export const concerns = [
-  { id: "vitality", label: "Strength & Vitality", icon: "flame", products: ["rati-shakti-men"] },
+  { id: "vitality", label: "Strength & Vitality", icon: "flame", products: products.map((p) => p.id) },
   { id: "digestive", label: "Digestive Health", icon: "digestive", products: [] },
   { id: "joint", label: "Joint Care", icon: "joint", products: [] },
   { id: "energy", label: "Stress & Energy", icon: "energy", products: [] },
@@ -82,30 +195,25 @@ export const concerns = [
 
 export const minLiveConcerns = 0;
 
-export const productsFor = (concern) => concern.products.map((id) => products.find((p) => p.id === id)).filter(Boolean);
+export const productsFor = (concern) => concern.products.map(productById).filter(Boolean);
 
-// Combo offers — empty until the client confirms pairings; the section hides itself while empty.
-// Shape: { id, name, items: [{ product: <product object>, pack: <index> }], price: number|null, mrp: number|null }
-// With price and mrp the card shows the discount; with neither it shows "Price on request".
-export const combos = [];
-
-// Classical Ayurvedic botanicals — names and Devanagari spellings only, no therapeutic descriptions.
-// The Botanicals section only appears once a product lists one of them in `ingredients`.
+// The botanicals printed on the Rati Shakti packs — names, Devanagari and Latin only, no therapeutic descriptions.
 export const botanicals = [
-  { name: "Shilajit", deva: "शिलाजीत", latin: "Asphaltum punjabianum" },
-  { name: "Ashwagandha", deva: "अश्वगंधा", latin: "Withania somnifera" },
-  { name: "Safed Musli", deva: "सफ़ेद मूसली", latin: "Chlorophytum borivilianum" },
-  { name: "Kaunch Beej", deva: "कौंच बीज", latin: "Mucuna pruriens" },
-  { name: "Gokshura", deva: "गोक्षुर", latin: "Tribulus terrestris" },
-  { name: "Kesar", deva: "केसर", latin: "Crocus sativus" },
-  { name: "Akarkara", deva: "अकरकरा", latin: "Anacyclus pyrethrum" },
-  { name: "Clove", deva: "लौंग", latin: "Syzygium aromaticum", match: "Clove Oil" },
-  { name: "Jaiphal", deva: "जायफल", latin: "Myristica fragrans" },
+// capsule: per 500 mg capsule; powder: per 100 g — both as printed on the packs.
+  { name: "Ashwagandha", deva: "अश्वगंधा", latin: "Withania somnifera", capsule: "50 mg", powder: "15 g" },
+  { name: "Kaunch Beej", deva: "कौंच बीज", latin: "Mucuna pruriens", capsule: "50 mg", powder: "12 g" },
+  { name: "Safed Musli", deva: "सफ़ेद मूसली", latin: "Chlorophytum borivilianum", capsule: "50 mg", powder: "10 g" },
+  { name: "Vidarikand", deva: "विदारीकंद", latin: "Pueraria tuberosa", capsule: "50 mg", powder: "12 g" },
+  { name: "Gokhru", deva: "गोखरू", latin: "Tribulus terrestris", capsule: "50 mg", powder: "12 g" },
+  { name: "Shatavari", deva: "शतावरी", latin: "Asparagus racemosus", capsule: "50 mg", powder: "10 g" },
+  { name: "Baheda", deva: "बहेड़ा", latin: "Terminalia bellirica", capsule: "50 mg", powder: "8 g" },
+  { name: "Harad", deva: "हरड़", latin: "Terminalia chebula", capsule: "50 mg", powder: "6 g" },
+  { name: "Amla", deva: "आंवला", latin: "Phyllanthus emblica", capsule: "50 mg", powder: "10 g" },
+  { name: "Shilajit", deva: "शिलाजीत", latin: "Asphaltum punjabianum", capsule: "50 mg", powder: "5 g" },
 ];
 
 export function productsWith(botanical) {
-  const key = botanical.match || botanical.name;
-  return products.filter((p) => p.ingredients.some((i) => i === key || i.startsWith(key + " ")));
+  return products.filter((p) => p.ingredients.some((i) => i.startsWith(botanical.name + " ")));
 }
 
 export const listedBotanicals = () => botanicals.filter((b) => productsWith(b).length > 0);

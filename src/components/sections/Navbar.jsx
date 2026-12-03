@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ShoppingBag } from "lucide-react";
 import Crest from "../ui/Crest";
 import ArrowLink from "../ui/ArrowLink";
+import AnnouncementBar from "../store/AnnouncementBar";
 import MegaMenu from "./MegaMenu";
+import { useCart } from "../../lib/cart";
+import { whatsappUrl } from "../../lib/whatsapp";
 import { gsap, ScrollTrigger, prefersReducedMotion, scrollToHash } from "../../lib/motion";
 import { contact, nav, site } from "../../data/site";
 
@@ -16,6 +19,7 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
   const [mega, setMega] = useState(null);
   const [shown, setShown] = useState(null);
   const wasOpen = useRef(false);
+  const cart = useCart();
 
   const openMega = (key) => {
     clearTimeout(closeTimer.current);
@@ -109,13 +113,14 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
   return (
     <>
       <header ref={bar} className="fixed inset-x-0 top-0 z-50" onPointerLeave={closeMega}>
+        <AnnouncementBar />
         <div
           className={`transition-[background-color,backdrop-filter,border-color] duration-700 ${
             mega
               ? "border-b border-charcoal/10 bg-ivory/95 backdrop-blur-xl"
               : solid && !open
                 ? "border-b border-charcoal/10 bg-ivory/95 backdrop-blur-xl"
-                : "border-b border-transparent"
+                : "border-b border-charcoal/5 bg-ivory/90 backdrop-blur-xl"
           }`}
         >
           <nav className="shell flex h-20 items-center justify-between" aria-label="Primary">
@@ -158,12 +163,34 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
 
             <div className="flex items-center gap-3">
               <a
-                href="#connect"
-                onClick={(e) => go(e, "#connect")}
-                className="hidden rounded-full border border-charcoal/25 px-5 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.24em] text-charcoal transition-colors duration-500 hover:bg-forest hover:text-ivory sm:inline-block lg:hidden xl:inline-block"
+                href={whatsappUrl(`Hello ${site.brand},\nI have a question.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat with us on WhatsApp"
+                className="hidden h-12 w-12 place-items-center rounded-full border border-charcoal/20 text-[#1F7A4D] transition-colors hover:bg-[#1F7A4D] hover:text-white sm:grid"
               >
-                Enquire
+                <svg viewBox="0 0 24 24" className="h-5 w-5 fill-current" aria-hidden="true">
+                  <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+                </svg>
               </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setOpen(false);
+                  cart.setOpen(true);
+                }}
+                aria-label={`Open cart, ${cart.count} ${cart.count === 1 ? "item" : "items"}`}
+                className="relative z-[60] inline-flex h-12 items-center gap-2.5 rounded-full bg-forest pl-4 pr-5 text-ivory transition-colors hover:bg-brand-dark"
+              >
+                <ShoppingBag size={18} strokeWidth={1.7} />
+                <span className="hidden text-[10.5px] font-semibold uppercase tracking-[0.22em] sm:inline">Cart</span>
+                <span
+                  key={cart.count}
+                  className={`grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] font-bold ${cart.count ? "animate-[hero-zoom_0.5s_ease-out] bg-gold-light text-charcoal" : "bg-ivory/20 text-ivory"}`}
+                >
+                  {cart.count}
+                </span>
+              </button>
               <button
                 type="button"
                 onClick={() => setOpen((v) => !v)}
@@ -200,7 +227,7 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
       <div
         ref={menu}
         id="site-menu"
-        className="invisible fixed inset-0 z-[45] flex flex-col justify-between bg-sand px-6 pb-10 pt-28"
+        className="invisible fixed inset-0 z-[45] flex flex-col justify-between bg-sand px-6 pb-10 pt-36"
         style={{ clipPath: "circle(0% at 100% 0%)" }}
         aria-hidden={!open}
       >

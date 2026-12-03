@@ -1,121 +1,90 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import SplitText from "../bits/SplitText";
 import { gsap, prefersReducedMotion, useGsap } from "../../lib/motion";
-import { coverImage, listedBotanicals, productsWith } from "../../data/products";
+import { listedBotanicals } from "../../data/products";
 
-// Only botanicals that a product actually lists appear; with none, the section renders nothing.
 const botanicals = listedBotanicals();
+const forms = [
+  { id: "capsule", label: "Capsule", note: "per 500 mg capsule" },
+  { id: "powder", label: "Powder", note: "per 100 g" },
+];
 
+// "What's inside": the botanicals printed on the Rati Shakti packs, with the quantity for each form.
+// Names and quantities only — no therapeutic descriptions.
 export default function Botanicals() {
-  const preview = useRef(null);
-  const [active, setActive] = useState(null);
-  const activeProducts = active === null ? [] : productsWith(botanicals[active]);
+  const [form, setForm] = useState(forms[0]);
 
   const ref = useGsap((el) => {
     if (prefersReducedMotion()) return;
-    gsap.from(el.querySelectorAll("[data-row]"), {
+    gsap.from(el.querySelectorAll("[data-herb]"), {
       y: 50,
       opacity: 0,
-      stagger: 0.06,
-      scrollTrigger: { trigger: el.querySelector("[data-rows]"), start: "top 80%", once: true },
+      stagger: 0.05,
+      scrollTrigger: { trigger: el.querySelector("[data-herbs]"), start: "top 85%", once: true },
     });
   });
-
-  // Floating preview that trails the cursor across the list.
-  useEffect(() => {
-    const el = preview.current;
-    if (!el || !window.matchMedia("(pointer: fine)").matches) return undefined;
-    const xTo = gsap.quickTo(el, "x", { duration: 0.7, ease: "power3.out" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.7, ease: "power3.out" });
-    const move = (e) => {
-      xTo(e.clientX);
-      yTo(e.clientY);
-    };
-    window.addEventListener("pointermove", move);
-    return () => window.removeEventListener("pointermove", move);
-  }, []);
-
-  useEffect(() => {
-    if (!preview.current) return;
-    gsap.to(preview.current, {
-      scale: active === null ? 0 : 1,
-      opacity: active === null ? 0 : 1,
-      duration: 0.6,
-      ease: "expo.out",
-    });
-  }, [active]);
 
   if (!botanicals.length) return null;
 
   return (
-    <section ref={ref} id="botanicals" className="relative bg-sand py-28 text-charcoal sm:py-40">
+    <section ref={ref} id="botanicals" className="relative bg-sand py-20 text-charcoal sm:py-28">
       <div className="shell">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="label text-brand-dark">Inside the formulation</p>
-            <SplitText className="display mt-8 text-[clamp(3rem,6.5vw,7rem)]">
-              Read from
-              <br />
-              <em className="font-normal italic text-gold-dark">the label.</em>
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="label text-brand-dark">What’s inside</p>
+            <SplitText className="display mt-5 text-[clamp(2.4rem,4.6vw,4.4rem)]">
+              Ten classical <em className="font-normal italic text-gold-dark">botanicals.</em>
             </SplitText>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-charcoal/60">
+              Every Rati Shakti pack lists the same ten Ayurvedic botanicals. Quantities are shown exactly as printed on the pack.
+            </p>
           </div>
-          <p className="self-end text-[15px] leading-relaxed text-charcoal/60 lg:col-span-4 lg:col-start-9">
-            Botanicals named on the labels of the range. Hover over each one to see which formulations list it.
-          </p>
-        </div>
-
-        <ul data-rows className="mt-20 border-t border-charcoal/15" onPointerLeave={() => setActive(null)}>
-          {botanicals.map((b, i) => {
-            const used = productsWith(b);
-            return (
-              <li
-                key={b.name}
-                data-row
-                onPointerEnter={() => setActive(i)}
-                className="group relative grid cursor-default grid-cols-12 items-baseline gap-x-4 gap-y-2 border-b border-charcoal/15 py-6 sm:py-8"
+          <div className="flex items-center gap-1 self-start rounded-full border border-charcoal/15 bg-paper p-1 lg:self-auto" role="tablist" aria-label="Pack form">
+            {forms.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="tab"
+                aria-selected={form.id === f.id}
+                onClick={() => setForm(f)}
+                className={`h-10 rounded-full px-5 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300 ${
+                  form.id === f.id ? "bg-forest text-ivory" : "text-charcoal/60 hover:text-charcoal"
+                }`}
               >
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 origin-bottom scale-y-0 bg-forest transition-transform duration-700 ease-lux group-hover:scale-y-100"
-                />
-                <span className="relative col-span-2 font-sans text-xs text-charcoal/40 transition-colors duration-500 group-hover:text-brand sm:col-span-1 sm:pl-4">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="relative col-span-10 font-display text-[clamp(2rem,4.6vw,4.4rem)] font-light leading-none transition-[color,transform] duration-700 ease-lux group-hover:translate-x-3 group-hover:text-ivory sm:col-span-5">
-                  {b.name}
-                </span>
-                <span className="relative col-span-6 col-start-3 font-deva text-xl text-brand-dark transition-colors duration-500 group-hover:text-brand sm:col-span-2 sm:col-start-auto">
-                  {b.deva}
-                </span>
-                <span className="relative col-span-4 text-right font-display text-lg italic text-charcoal/50 transition-colors duration-500 group-hover:text-ivory/60 sm:col-span-2 sm:text-left">
-                  {b.latin}
-                </span>
-                <span className="relative col-span-10 col-start-3 text-xs uppercase tracking-[0.18em] text-charcoal/45 transition-colors duration-500 group-hover:text-ivory/70 sm:col-span-2 sm:col-start-auto sm:pr-4 sm:text-right">
-                  {used.length} {used.length === 1 ? "formulation" : "formulations"}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-
-      {/* cursor preview */}
-      <div
-        ref={preview}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-40 hidden opacity-0 [@media(pointer:fine)]:block"
-        style={{ transform: "scale(0)" }}
-      >
-        <div className="-translate-y-1/2 translate-x-10 rounded-[24px] border border-brand/30 bg-graphite p-4 shadow-2xl">
-          <div className="flex items-end gap-3">
-            {activeProducts.map((p) => (
-              <figure key={p.id} className="flex w-24 flex-col items-center">
-                <img src={coverImage(p)} alt="" className="h-28 w-24 rounded-xl bg-sand object-contain p-2" />
-                <figcaption className="mt-2 text-center text-[10px] leading-tight text-ivory/70">{p.category}</figcaption>
-              </figure>
+                {f.label}
+              </button>
             ))}
           </div>
         </div>
+
+        <ul data-herbs className="mt-12 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
+          {botanicals.map((b, i) => (
+            <li
+              key={b.name}
+              data-herb
+              className="group relative flex min-h-[220px] flex-col overflow-hidden rounded-[22px] border border-sandstone bg-paper p-5 transition-[transform,box-shadow] duration-500 ease-lux hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgba(31,42,34,0.5)] sm:p-6"
+            >
+              <span aria-hidden="true" className="absolute inset-0 origin-bottom scale-y-0 bg-forest transition-transform duration-500 ease-lux group-hover:scale-y-100" />
+              <span className="relative flex items-start justify-between">
+                <span className="text-xs font-semibold text-charcoal/35 transition-colors group-hover:text-ivory/40">{String(i + 1).padStart(2, "0")}</span>
+                <span
+                  key={form.id}
+                  className="animate-[fade-up_0.5s_ease-out] rounded-full bg-sand px-2.5 py-1 text-[11px] font-bold tabular-nums text-gold-dark transition-colors group-hover:bg-gold-light group-hover:text-charcoal"
+                >
+                  {b[form.id]}
+                </span>
+              </span>
+              <span className="relative mt-6 font-deva text-[1.9rem] leading-tight text-brand-dark transition-colors group-hover:text-gold-light sm:text-[2.1rem]">
+                {b.deva}
+              </span>
+              <span className="relative mt-auto pt-4">
+                <span className="block font-display text-xl leading-tight text-charcoal transition-colors group-hover:text-ivory">{b.name}</span>
+                <span className="mt-1 block font-display text-sm italic text-charcoal/50 transition-colors group-hover:text-ivory/60">{b.latin}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 text-xs text-charcoal/45">Quantities {form.note}, as printed on the Rati Shakti {form.label.toLowerCase()} pack.</p>
       </div>
     </section>
   );

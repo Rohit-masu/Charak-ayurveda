@@ -1,11 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { audienceIcons } from "../ui/audienceIcons";
-import ProductShot from "../ui/ProductShot";
+import PackImage from "../store/PackImage";
+import { inr } from "../../lib/price";
 import { coverImage, products, productVars } from "../../data/products";
 import { audiences } from "../../data/site";
 
 const intro = {
-  products: ["The Products", "Rati Shakti is the first formulation from Charak Ayurveda. More are on the way."],
+  products: ["Shop", "The Rati Shakti range in capsule and powder form. Add to cart and order on WhatsApp."],
   associate: ["Associate with us", "Doctors, chemists and distributors: choose your path."],
 };
 
@@ -47,16 +48,20 @@ export default function MegaMenu({ active, onGo, onOpenProduct, onChooseType }) 
             <li key={p.id} data-mega-item style={productVars(p)}>
               <button
                 type="button"
-                onClick={() => onOpenProduct(p, 0)}
+                onClick={() => onOpenProduct(p)}
                 className="group/card relative flex h-full w-full flex-col overflow-hidden rounded-3xl border border-sandstone bg-paper text-left transition-colors duration-700 hover:border-brand/60"
               >
-                <span className="relative block aspect-square overflow-hidden bg-[var(--p-tint)] p-5">
-                  <ProductShot src={coverImage(p)} alt="" shadow={false} className="h-full w-full transition-transform duration-700 ease-lux group-hover/card:scale-105" />
+                <span className="relative block aspect-square overflow-hidden bg-[var(--p-tint)] p-4">
+                  <PackImage src={coverImage(p)} />
                   <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-[var(--p-deep)] transition-transform duration-700 ease-lux group-hover/card:scale-x-100" />
                 </span>
                 <span className="block p-5">
-                  <span className="label block text-[9.5px] text-brand-dark">{p.category}</span>
+                  <span className="label block text-[9.5px] text-brand-dark">
+                    {p.category} · {p.size}
+                  </span>
                   <span className="mt-1.5 block font-display text-xl leading-tight text-charcoal">{p.name}</span>
+                  <span className="block text-xs text-charcoal/55">{p.variant}</span>
+                  {p.price != null && <span className="mt-2 block text-sm font-semibold text-charcoal">{inr(p.price)}</span>}
                 </span>
               </button>
             </li>

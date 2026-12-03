@@ -10,7 +10,9 @@ import Tapes from "./components/sections/Tapes";
 import Manifesto from "./components/sections/Manifesto";
 import Concerns from "./components/sections/Concerns";
 import Collection from "./components/sections/Collection";
-import Combos from "./components/sections/Combos";
+import Offers from "./components/sections/Offers";
+import TrustStrip from "./components/sections/TrustStrip";
+import CartDrawer, { CartToast } from "./components/store/CartDrawer";
 import DoctorCta from "./components/sections/DoctorCta";
 import WhyChoose from "./components/sections/WhyChoose";
 import FloatingDoctor from "./components/sections/FloatingDoctor";
@@ -49,7 +51,7 @@ export default function App() {
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }, []);
 
-  const openProduct = useCallback((product, pack = 0) => setDialog({ product, pack }), []);
+  const openProduct = useCallback((product) => product && setDialog({ product }), []);
   const closeProduct = useCallback(() => setDialog(null), []);
 
   return (
@@ -61,12 +63,13 @@ export default function App() {
       <Cursor />
       <Navbar onOpenProduct={openProduct} onChooseType={setEnquiryType} />
       <main>
-        <Hero />
-        <Tapes />
-        <Manifesto />
+        <Hero onOpenProduct={openProduct} />
+        <TrustStrip />
         <Concerns onOpen={openProduct} />
         <Collection onOpen={openProduct} />
-        <Combos />
+        <Tapes />
+        <Offers />
+        <Manifesto />
         <DoctorCta />
         <WhyChoose />
         <Botanicals />
@@ -78,7 +81,9 @@ export default function App() {
       </main>
       <Footer onOpen={openProduct} />
       <FloatingDoctor />
-      {dialog && <ProductDialog product={dialog.product} initialPack={dialog.pack} onClose={closeProduct} />}
+      {dialog && <ProductDialog key={dialog.product.id} product={dialog.product} onClose={closeProduct} />}
+      <CartDrawer />
+      <CartToast />
     </>
   );
 }

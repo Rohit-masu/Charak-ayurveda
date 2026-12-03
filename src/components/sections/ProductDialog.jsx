@@ -1,24 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
+import { Minus, Plus, ShoppingBag, Stethoscope, X, Zap } from "lucide-react";
 import { gsap, prefersReducedMotion, useGsap } from "../../lib/motion";
-import { doctorConsultUrl, productEnquiryUrl } from "../../lib/whatsapp";
-import { productVars } from "../../data/products";
-import DoctorNote from "../ui/DoctorNote";
-import ProductShot from "../ui/ProductShot";
+import { useCart } from "../../lib/cart";
+import { doctorConsultUrl } from "../../lib/whatsapp";
+import { coverImage, fullName, products, productVars } from "../../data/products";
+import PackImage from "../store/PackImage";
+import Price from "../store/Price";
 import { doctor, site } from "../../data/site";
 
-export default function ProductDialog({ product, initialPack = 0, onClose }) {
+export default function ProductDialog({ product: initial, onClose }) {
   const closeBtn = useRef(null);
-  const [pack, setPack] = useState(initialPack);
-  const current = product.packs[pack];
+  const [product, setProduct] = useState(initial);
+  const [qty, setQty] = useState(1);
+  const [tab, setTab] = useState("Description");
+  const { add } = useCart();
 
   const root = useGsap(() => {
     if (prefersReducedMotion()) return;
     gsap
       .timeline()
       .from("[data-dlg-backdrop]", { opacity: 0, duration: 0.5, ease: "power2.out" })
-      .from("[data-dlg-sheet]", { yPercent: 12, opacity: 0, duration: 0.9 }, 0.05)
-      .from("[data-dlg-item]", { y: 24, opacity: 0, stagger: 0.05, duration: 0.8 }, 0.25);
+      .from("[data-dlg-sheet]", { yPercent: 10, opacity: 0, duration: 0.9 }, 0.05);
   });
 
   useEffect(() => {
@@ -49,18 +51,24 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
     };
   }, [onClose, root]);
 
-  // Rows with no client-supplied value are left out.
-  const rows = [
-    ["Pack", current.label],
-    ["Ingredients", product.ingredients.join(", ")],
-    ["On the label", product.labels.join(" · ")],
-    ["Directions", product.directions],
+  // Tabs with no content are left out.
+  const tabs = [
+    ["Description", product.description],
+    ["Ingredients", product.ingredients.length ? product.ingredients : null],
+    ["How to use", product.directions],
   ].filter(([, v]) => v);
+  const current = tabs.find(([k]) => k === tab) || tabs[0];
+  const siblings = products.filter((p) => p.name === product.name);
+
+  const addToCart = (openDrawer) => {
+    add(product.id, qty, { openDrawer });
+    if (openDrawer) onClose();
+  };
 
   return (
     <div
       ref={root}
-      style={productVars(product, pack)}
+      style={productVars(product)}
       className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
@@ -70,7 +78,7 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
       <div
         data-dlg-sheet
         data-lenis-prevent
-        className="relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-t-[32px] bg-[var(--p-deep)] text-ivory transition-colors duration-700 sm:rounded-[32px] lg:grid-cols-2"
+        className="relative grid max-h-[92svh] w-full max-w-6xl overflow-y-auto rounded-t-[32px] bg-ivory text-charcoal sm:rounded-[32px] lg:grid-cols-2"
       >
         <button
           ref={closeBtn}
@@ -82,90 +90,132 @@ export default function ProductDialog({ product, initialPack = 0, onClose }) {
           <span className="sr-only">Close</span>
         </button>
 
-        <div className="relative flex min-h-[340px] items-center justify-center bg-[var(--p-tint)] p-10 transition-colors duration-700 sm:min-h-[420px] lg:min-h-[620px] lg:p-14">
-          <ProductShot
-            key={current.image}
-            src={current.image}
-            alt={`${product.name}${current.label ? ` — ${current.label}` : ""}`}
-            eager
-            className="h-[280px] w-full animate-[fade-up_0.8s_cubic-bezier(0.22,1,0.36,1)] sm:h-[360px] lg:h-[480px]"
-          />
+        <div className="relative flex flex-col bg-[var(--p-tint)] p-6 transition-colors duration-700 sm:p-10">
+          {product.badge && (
+            <span className="absolute left-6 top-6 z-10 rounded-full bg-[var(--p-deep)] px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[color:var(--p-accent)]">
+              {product.badge}
+            </span>
+          )}
+          <div className="mx-auto aspect-square w-full max-w-[480px] bg-[var(--p-tint)]">
+            <PackImage key={product.id} src={coverImage(product)} alt={fullName(product)} eager className="animate-[fade-up_0.7s_cubic-bezier(0.22,1,0.36,1)]" />
+          </div>
         </div>
 
-        <div className="space-y-8 p-7 sm:p-12">
-          <div data-dlg-item>
-            <p className="label text-[color:var(--p-accent)]">{product.category}</p>
-            <h2 id="dlg-title" className="mt-4 font-display text-4xl font-light leading-tight text-ivory sm:text-5xl">
+        <div className="space-y-6 p-6 sm:p-10">
+          <div>
+            <p className="label text-[color:var(--p-deep)]">
+              {product.category} · {product.size}
+            </p>
+            <h2 id="dlg-title" className="mt-3 font-display text-4xl font-light leading-tight sm:text-5xl">
               {product.name}
             </h2>
-            {product.line && <p className="mt-3 font-display text-xl italic text-[color:var(--p-accent)]">{product.line}</p>}
+            {product.variant && <p className="mt-1 text-charcoal/55">{product.variant}</p>}
+            <p className="mt-3 text-sm font-medium tracking-wide text-gold-dark">{product.tagline}</p>
           </div>
 
-          {product.packs.length > 1 && (
-            <div data-dlg-item>
-              <p className="label text-ivory/45">Available packs</p>
+          <Price price={product.price} mrp={product.mrp} size="lg" />
+
+          {siblings.length > 1 && (
+            <div>
+              <p className="label text-charcoal/50">Pack</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {product.packs.map((p, i) => (
+                {siblings.map((p) => (
                   <button
-                    key={p.label || i}
+                    key={p.id}
                     type="button"
-                    onClick={() => setPack(i)}
-                    aria-pressed={i === pack}
-                    className={`rounded-full border px-4 py-2 text-xs transition-colors ${
-                      i === pack
-                        ? "border-[color:var(--p-accent)] bg-[var(--p-accent)] text-charcoal"
-                        : "border-ivory/15 text-ivory/80 hover:border-ivory/40"
+                    onClick={() => setProduct(p)}
+                    aria-pressed={p.id === product.id}
+                    className={`flex items-center gap-2 rounded-full border py-1 pl-1 pr-4 text-xs transition-colors ${
+                      p.id === product.id ? "border-charcoal bg-paper" : "border-charcoal/15 text-charcoal/70 hover:border-charcoal/40"
                     }`}
                   >
-                    {p.label || `Pack ${i + 1}`}
+                    <span className="h-9 w-9 overflow-hidden rounded-full p-0.5" style={{ backgroundColor: p.theme.tint }}>
+                      <PackImage src={coverImage(p)} />
+                    </span>
+                    {p.variant}
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {rows.length > 0 ? (
-            <dl data-dlg-item className="divide-y divide-ivory/10 border-y border-ivory/10">
-              {rows.map(([k, v]) => (
-                <div key={k} className="grid gap-2 py-4 sm:grid-cols-[140px_1fr]">
-                  <dt className="label pt-0.5 text-ivory/45">{k}</dt>
-                  <dd className="text-[15px] leading-relaxed text-ivory/85">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : (
-            <div data-dlg-item>
-              <DoctorNote product={product} />
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="inline-flex h-12 items-center rounded-full border border-charcoal/20 bg-paper" role="group" aria-label="Quantity">
+              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="grid h-12 w-11 place-items-center" aria-label="Decrease quantity">
+                <Minus size={14} />
+              </button>
+              <span className="w-8 text-center font-semibold tabular-nums">{qty}</span>
+              <button type="button" onClick={() => setQty((q) => Math.min(99, q + 1))} className="grid h-12 w-11 place-items-center" aria-label="Increase quantity">
+                <Plus size={14} />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={() => addToCart(false)}
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full border-2 border-[color:var(--p-deep)] px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-[color:var(--p-deep)] transition-colors hover:bg-[var(--p-deep)] hover:text-ivory"
+            >
+              <ShoppingBag size={15} /> Add to cart
+            </button>
+            <button
+              type="button"
+              onClick={() => addToCart(true)}
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-[var(--p-deep)] px-6 text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory transition-[filter] hover:brightness-125"
+            >
+              <Zap size={15} /> Buy now
+            </button>
+          </div>
+
+          <a
+            href={doctorConsultUrl(fullName(product))}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-3 rounded-2xl border border-sandstone bg-paper p-4 text-sm transition-colors hover:border-brand/50"
+          >
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sand text-gold-dark">
+              <Stethoscope size={17} />
+            </span>
+            <span>
+              <span className="block font-semibold text-charcoal">Not sure? Ask our {doctor.title}</span>
+              <span className="text-charcoal/60">On WhatsApp{doctor.free ? ", free of charge" : ""}.</span>
+            </span>
+          </a>
+
+          {tabs.length > 0 && (
+            <div>
+              <div className="flex gap-6 border-b border-sandstone" role="tablist">
+                {tabs.map(([k]) => (
+                  <button
+                    key={k}
+                    type="button"
+                    role="tab"
+                    aria-selected={current[0] === k}
+                    onClick={() => setTab(k)}
+                    className={`-mb-px border-b-2 pb-3 text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors ${
+                      current[0] === k ? "border-[color:var(--p-deep)] text-charcoal" : "border-transparent text-charcoal/45 hover:text-charcoal"
+                    }`}
+                  >
+                    {k}
+                  </button>
+                ))}
+              </div>
+              <div className="pt-4 text-[14.5px] leading-relaxed text-charcoal/75" role="tabpanel">
+                {Array.isArray(current[1]) ? (
+                  <ul className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
+                    {current[1].map((i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="mt-2 h-1 w-1 shrink-0 rotate-45 bg-gold" />
+                        {i}
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p>{current[1]}</p>
+                )}
+              </div>
             </div>
           )}
 
-          <div data-dlg-item className="space-y-5">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-              <a
-                href={productEnquiryUrl(product.name, current.label)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-3 rounded-full bg-ivory py-2 pl-6 pr-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal transition-colors hover:bg-[var(--p-accent)]"
-              >
-                Enquire on WhatsApp
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-[var(--p-deep)] text-[color:var(--p-accent)] transition-transform duration-500 group-hover:rotate-45">
-                  <ArrowUpRight size={15} />
-                </span>
-              </a>
-              {/* With no label details the DoctorNote card above already offers the consultation. */}
-              {rows.length > 0 && (
-                <a
-                  href={doctorConsultUrl(product.name)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[color:var(--p-accent)] underline decoration-ivory/30 underline-offset-8 transition-colors hover:text-ivory"
-                >
-                  Ask our doctor{doctor.free ? " — free" : ""}
-                </a>
-              )}
-            </div>
-            <p className="text-xs leading-relaxed text-ivory/50">{site.disclaimer}</p>
-          </div>
+          <p className="text-xs leading-relaxed text-charcoal/45">{site.disclaimer}</p>
         </div>
       </div>
     </div>

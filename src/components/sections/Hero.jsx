@@ -1,90 +1,287 @@
-import SplitText from "../bits/SplitText";
-import ArrowLink from "../ui/ArrowLink";
-import ProductShot from "../ui/ProductShot";
-import { coverImage, products } from "../../data/products";
-import { gsap, prefersReducedMotion, scrollToHash, useGsap } from "../../lib/motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowRight, ChevronLeft, ChevronRight, Clock, Gift, Leaf, Milk, Pause, Pill, Play, Scale, Stethoscope, Tag } from "lucide-react";
+import Price from "../store/Price";
+import { useCart } from "../../lib/cart";
+import { scrollToHash } from "../../lib/motion";
+import { doctorConsultUrl } from "../../lib/whatsapp";
+import { fullName, images, productById } from "../../data/products";
+import { heroSlides } from "../../data/home";
 
-const notes = ["Inspired by the Charaka Samhita", "Ingredients printed on every pack", "Free BAMS doctor consultation"];
-const hero = products[0];
+const DELAY = 6500;
+const chipIcons = { leaf: Leaf, stethoscope: Stethoscope, tag: Tag, pill: Pill, clock: Clock, scale: Scale, milk: Milk, gift: Gift };
 
-export default function Hero() {
-  const scope = useGsap((el) => {
-    if (prefersReducedMotion()) return;
-    const intro = gsap.timeline({ paused: true });
-    intro
-      .from("[data-hero-visual]", { y: 60, scale: 0.94, opacity: 0, duration: 1.8, ease: "expo.out" })
-      .from("[data-hero-fade]", { y: 24, opacity: 0, stagger: 0.1, duration: 1.2 }, 0.5);
-    const play = () => intro.play();
-    if (document.documentElement.dataset.ready) play();
-    else window.addEventListener("charak:ready", play, { once: true });
+// Staggered entrance for the active slide (CSS only, so it replays on every slide change).
+const enter = (active, i, className = "") =>
+  active
+    ? { className: `${className} animate-[slide-in_0.9s_cubic-bezier(0.22,1,0.36,1)_both]`, style: { animationDelay: `${120 + i * 90}ms` } }
+    : { className };
 
-    // Scroll-out: the pack drifts up while the copy fades.
-    gsap
-      .timeline({ scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: 1 } })
-      .to("[data-hero-visual]", { yPercent: -10, ease: "none" }, 0)
-      .to("[data-hero-copy]", { yPercent: -30, opacity: 0, ease: "none" }, 0);
-  });
-
+function Action({ action, primary, dark, onOpen }) {
+  const { add } = useCart();
+  if (!action) return null;
+  const base = primary
+    ? `group inline-flex h-14 items-center gap-3 rounded-full pl-7 pr-2 text-[11px] font-semibold uppercase tracking-[0.22em] transition-colors duration-500 ${
+        dark ? "bg-gold-light text-charcoal hover:bg-ivory" : "bg-forest text-ivory hover:bg-brand-dark"
+      }`
+    : `inline-flex h-14 items-center text-[11px] font-semibold uppercase tracking-[0.22em] underline underline-offset-8 transition-colors ${
+        dark ? "text-ivory/85 decoration-gold-light/60 hover:text-gold-light" : "text-charcoal/75 decoration-brand/60 hover:text-brand-dark"
+      }`;
+  const inner = (
+    <>
+      {action.label}
+      {primary && (
+        <span className={`grid h-10 w-10 place-items-center rounded-full transition-transform duration-500 group-hover:translate-x-0.5 ${dark ? "bg-forest text-gold-light" : "bg-gold-light text-charcoal"}`}>
+          <ArrowRight size={16} />
+        </span>
+      )}
+    </>
+  );
+  if (action.doctor)
+    return (
+      <a href={doctorConsultUrl()} target="_blank" rel="noopener noreferrer" className={base}>
+        {inner}
+      </a>
+    );
+  const onClick = () => {
+    if (action.product) add(action.product);
+    else if (action.open) onOpen(productById(action.open));
+    else if (action.href) scrollToHash(action.href);
+  };
   return (
-    <section ref={scope} id="top" className="relative isolate overflow-hidden bg-ivory pt-20 text-charcoal">
-      <div className="shell grid min-h-[calc(100svh-5rem)] items-center gap-12 py-12 lg:grid-cols-12 lg:gap-8 lg:py-0">
-        <div data-hero-copy className="relative z-20 lg:col-span-6 xl:col-span-5">
-          <p data-hero-fade className="label flex items-center gap-4 text-brand-dark">
-            <span className="h-px w-10 bg-brand" />
-            Charak Ayurveda
-          </p>
-          <SplitText
-            as="h1"
-            trigger="ready"
-            stagger={0.12}
-            delay={0.15}
-            className="display mt-6 text-[clamp(2.9rem,5.4vw,5.6rem)] text-charcoal"
-          >
-            The wisdom of
-            <br />
-            Ayurveda, <em className="font-normal italic text-gold-dark">carried</em>
-            <br />
-            <em className="font-normal italic text-gold-dark">forward.</em>
-          </SplitText>
-          <p data-hero-fade className="mt-6 max-w-md text-[15px] leading-relaxed text-charcoal/70">
-            Ayurvedic formulations from Charak Ayurveda, a name taken from the Charaka Samhita. Our first, Rati Shakti, is available now —
-            enquire on WhatsApp or speak to our BAMS doctor before you choose.
-          </p>
-          <div data-hero-fade className="mt-8 flex flex-wrap items-center gap-6">
-            <ArrowLink href="#products" variant="dark">
-              Explore products
-            </ArrowLink>
-            <a
-              href="#associate"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToHash("#associate");
-              }}
-              className="text-[11px] font-semibold uppercase tracking-[0.22em] text-charcoal/70 underline decoration-brand/60 underline-offset-8 transition-colors hover:text-brand-dark"
+    <button type="button" onClick={onClick} className={base}>
+      {inner}
+    </button>
+  );
+}
+
+// Transparent pack cut-outs standing on the backdrop, with floating fact chips around them.
+function Visual({ slide, active }) {
+  const items = slide.packs.map(productById).filter((p) => p?.cutout);
+  const dark = slide.dark;
+  const two = items.length > 1;
+  return (
+    <div className="relative mx-auto aspect-[5/4] w-full max-w-[680px]">
+      {/* soft glow / floor */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-[8%] bottom-[6%] h-[16%] rounded-[50%] blur-2xl"
+        style={{ background: dark ? "rgba(0,0,0,0.55)" : "rgba(31,58,43,0.22)" }}
+      />
+      {!slide.scene && (
+        <div
+          aria-hidden="true"
+          className="absolute left-1/2 top-[46%] aspect-square w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{ background: dark ? "radial-gradient(circle, rgba(227,199,126,0.22), transparent 68%)" : "radial-gradient(circle, rgba(255,255,255,0.9), transparent 68%)" }}
+        />
+      )}
+
+      <div className="absolute inset-0 flex items-end justify-center pb-[8%]">
+        {items.map((p, i) => (
+          <img
+            key={p.id}
+            src={p.cutout}
+            alt={fullName(p)}
+            width="1100"
+            height="880"
+            loading={slide === heroSlides[0] ? "eager" : "lazy"}
+            decoding="async"
+            draggable="false"
+            style={active ? { animationDelay: `${250 + i * 160}ms` } : undefined}
+            className={`relative object-contain drop-shadow-[0_30px_35px_rgba(0,0,0,0.45)] ${
+              two ? `w-[56%] ${i === 0 ? "z-10 -mr-[8%]" : "-ml-[8%] mb-[2%] w-[50%]"}` : "w-[82%]"
+            } ${active ? "animate-[hero-zoom_1.2s_cubic-bezier(0.22,1,0.36,1)_both]" : ""}`}
+          />
+        ))}
+      </div>
+
+      {slide.seal && (
+        <div
+          className={`absolute right-[4%] top-[2%] grid h-28 w-28 place-items-center rounded-full bg-gold-light text-center text-charcoal shadow-2xl sm:h-32 sm:w-32 ${
+            active ? "animate-[hero-zoom_0.9s_cubic-bezier(0.22,1,0.36,1)_0.5s_both]" : ""
+          }`}
+        >
+          <span className="absolute inset-1.5 rounded-full border border-dashed border-charcoal/30" />
+          <span className="font-display text-xl font-semibold leading-tight sm:text-2xl">{slide.seal}</span>
+        </div>
+      )}
+
+      {slide.chips?.map((c, i) => {
+        const Icon = chipIcons[c.icon] || Leaf;
+        return (
+          <div key={c.text} className={`absolute z-20 hidden sm:block ${c.pos}`}>
+            <div
+              {...enter(active, 4 + i, `flex items-center gap-2.5 rounded-full py-2 pl-2 pr-4 text-[12.5px] font-semibold shadow-[0_18px_40px_-18px_rgba(0,0,0,0.5)] backdrop-blur-md ${
+                dark ? "border border-ivory/15 bg-ivory/10 text-ivory" : "border border-white bg-white/80 text-charcoal"
+              }`)}
             >
-              Become an associate
-            </a>
+              <span className={`grid h-8 w-8 place-items-center rounded-full ${dark ? "bg-gold-light text-charcoal" : "bg-forest text-gold-light"}`}>
+                <Icon size={15} />
+              </span>
+              {c.text}
+            </div>
           </div>
-          <ul data-hero-fade className="mt-12 flex flex-wrap gap-x-6 gap-y-2 border-t border-charcoal/10 pt-6">
-            {notes.map((n) => (
-              <li key={n} className="flex items-center gap-2 text-xs text-charcoal/60">
-                <span className="h-1 w-1 rotate-45 bg-brand" />
-                {n}
-              </li>
-            ))}
-          </ul>
+        );
+      })}
+    </div>
+  );
+}
+
+function Slide({ slide, active, onOpen }) {
+  const priced = slide.showPrice && productById(slide.showPrice);
+  const dark = slide.dark;
+  const Heading = slide === heroSlides[0] ? "h1" : "h2";
+  const scene = slide.scene && images[slide.scene];
+  return (
+    <div
+      aria-hidden={!active}
+      inert={active ? undefined : ""}
+      className={`relative overflow-hidden [grid-area:1/1] transition-[opacity,visibility] duration-[900ms] ease-lux ${active ? "visible opacity-100" : "invisible opacity-0"}`}
+      style={{ background: slide.bg }}
+    >
+      {scene && (
+        <>
+          <img
+            src={scene}
+            alt=""
+            aria-hidden="true"
+            loading={slide === heroSlides[0] ? "eager" : "lazy"}
+            className={`absolute inset-0 h-full w-full object-cover ${active ? "animate-[ken-burns_14s_ease-out_both]" : ""}`}
+          />
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/45 to-black/10" />
+        </>
+      )}
+      {slide.watermark && (
+        <p
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-[4%] top-1/2 -translate-y-1/2 select-none whitespace-nowrap font-deva text-[22vw] leading-none text-forest/[0.06]"
+        >
+          {slide.watermark}
+        </p>
+      )}
+
+      <div className="shell relative grid min-h-[clamp(600px,calc(100svh-7.25rem),840px)] items-center gap-6 pb-24 pt-10 lg:grid-cols-12 lg:gap-6 lg:py-12">
+        <div className={`relative z-10 lg:col-span-6 xl:col-span-5 ${dark ? "text-ivory" : "text-charcoal"}`}>
+          <p {...enter(active, 0)}>
+            <span className={`label inline-flex items-center gap-3 ${dark ? "text-gold-light" : "text-brand-dark"}`}>
+              <span className={`h-px w-10 ${dark ? "bg-gold-light" : "bg-brand"}`} />
+              {slide.label}
+            </span>
+          </p>
+          <Heading {...enter(active, 1, "display mt-6 text-[clamp(2.7rem,5.4vw,5.6rem)]")}>
+            {slide.title[0]}
+            <br />
+            <em className={`font-normal italic ${dark ? "text-gold-light" : "text-gold-dark"}`}>{slide.title[1]}</em>
+          </Heading>
+          <p {...enter(active, 2, `mt-6 max-w-lg text-[15px] leading-relaxed sm:text-base ${dark ? "text-ivory/80" : "text-charcoal/70"}`)}>{slide.text}</p>
+          {priced && (
+            <div {...enter(active, 3)}>
+              <Price price={priced.price} mrp={priced.mrp} size="lg" tone={dark ? "light" : "dark"} className={`mt-6 ${dark ? "text-ivory" : "text-charcoal"}`} />
+            </div>
+          )}
+          <div {...enter(active, 4, "mt-8 flex flex-wrap items-center gap-x-7 gap-y-3")}>
+            <Action action={slide.cta} primary dark={dark} onOpen={onOpen} />
+            <Action action={slide.secondary} dark={dark} onOpen={onOpen} />
+          </div>
         </div>
 
-        <div className="relative lg:col-span-6 xl:col-span-6 xl:col-start-7">
-          <div data-hero-visual className="relative mx-auto aspect-square w-full max-w-[min(620px,78vh)]">
-            <div aria-hidden="true" className="absolute inset-[6%] rounded-full bg-sand" />
-            <div aria-hidden="true" className="absolute inset-[6%] rounded-full border border-sandstone" />
-            <ProductShot
-              src={coverImage(hero)}
-              alt={`${hero.name} by Charak Ayurveda — ${hero.packs[0].label}`}
-              eager
-              className="absolute inset-[10%]"
-            />
+        <div className="relative lg:col-span-6 xl:col-span-7">
+          <Visual slide={slide} active={active} />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function Hero({ onOpenProduct }) {
+  const [index, setIndex] = useState(0);
+  const [hover, setHover] = useState(false);
+  const [stopped, setStopped] = useState(false);
+  const start = useRef(null);
+  const count = heroSlides.length;
+  const go = useCallback((i) => setIndex((i + count) % count), [count]);
+
+  useEffect(() => {
+    if (hover || stopped) return undefined;
+    const t = setTimeout(() => go(index + 1), DELAY);
+    return () => clearTimeout(t);
+  }, [index, hover, stopped, go]);
+
+  const dark = heroSlides[index].dark;
+
+  return (
+    <section id="top" aria-roledescription="carousel" aria-label="Featured" className="relative bg-ivory pt-[7.25rem]">
+      <div
+        className="relative grid overflow-hidden"
+        onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+        onPointerLeave={() => setHover(false)}
+        onFocus={() => setHover(true)}
+        onBlur={() => setHover(false)}
+        onPointerDown={(e) => (start.current = e.clientX)}
+        onPointerUp={(e) => {
+          if (start.current == null) return;
+          const dx = e.clientX - start.current;
+          start.current = null;
+          if (Math.abs(dx) > 60) go(index + (dx < 0 ? 1 : -1));
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(index + 1);
+          if (e.key === "ArrowLeft") go(index - 1);
+        }}
+      >
+        {heroSlides.map((s, i) => (
+          <Slide key={s.id} slide={s} active={i === index} onOpen={onOpenProduct} />
+        ))}
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-6 z-30 sm:bottom-8">
+          <div className={`shell flex items-center justify-between ${dark ? "text-ivory" : "text-charcoal"}`}>
+            <div className="pointer-events-auto flex items-center gap-2">
+              {heroSlides.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Slide ${i + 1} of ${count}`}
+                  aria-current={i === index}
+                  className="relative h-6 overflow-hidden transition-[width] duration-500"
+                  style={{ width: i === index ? 56 : 22 }}
+                >
+                  <span className={`absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 rounded-full ${dark ? "bg-ivory/25" : "bg-charcoal/15"}`} />
+                  {i === index && (
+                    <span
+                      key={`${index}-${hover || stopped}`}
+                      className={`absolute left-0 top-1/2 h-[3px] w-full -translate-y-1/2 rounded-full ${dark ? "bg-gold-light" : "bg-forest"}`}
+                      style={hover || stopped ? undefined : { transformOrigin: "left", animation: `progress ${DELAY}ms linear both` }}
+                    />
+                  )}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => setStopped((v) => !v)}
+                className={`ml-2 grid h-8 w-8 place-items-center rounded-full border ${dark ? "border-ivory/25" : "border-charcoal/15"}`}
+                aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
+              >
+                {stopped ? <Play size={12} /> : <Pause size={12} />}
+              </button>
+            </div>
+            <div className="pointer-events-auto flex gap-2">
+              {[
+                [-1, ChevronLeft, "Previous slide"],
+                [1, ChevronRight, "Next slide"],
+              ].map(([d, Icon, label]) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => go(index + d)}
+                  aria-label={label}
+                  className={`grid h-12 w-12 place-items-center rounded-full border backdrop-blur transition-colors ${
+                    dark ? "border-ivory/25 bg-ivory/5 hover:bg-ivory hover:text-charcoal" : "border-charcoal/15 bg-paper/60 hover:bg-forest hover:text-ivory"
+                  }`}
+                >
+                  <Icon size={18} />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </div>
