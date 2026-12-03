@@ -43,7 +43,7 @@ export default function Manifesto() {
               aria-hidden="true"
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1800ms] ease-lux group-hover:scale-[1.06]"
-              style={{ objectPosition: images.about ? "50% 55%" : "70% 50%" }}
+              style={{ objectPosition: images.about ? "50% 100%" : "70% 50%" }}
             />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-forest/40" />
             <div className="absolute left-5 top-5 flex items-center gap-3 rounded-full bg-ivory/90 py-1.5 pl-1.5 pr-4 text-charcoal shadow-lg backdrop-blur sm:left-7 sm:top-7">

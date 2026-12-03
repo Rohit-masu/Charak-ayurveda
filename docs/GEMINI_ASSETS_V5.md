@@ -11,8 +11,9 @@ code already looks for each file name: once the file is there, it shows up on th
 | O1 offers-bg | ✅ Live on the Offers section |
 | C1–C8 concern tiles | ✅ Live on Shop by concern |
 | I1–I10 herbs | ⏳ 2 of 10 received (ashwagandha, kaunch-beej). Held back until all 10 arrive, so the grid stays consistent |
-| **H1–H4 hero banners** | ❌ **Needed: 4 images, with the real packs** |
-| **A1 about-story** | ❌ **Needed: 1 image, with the real pack** |
+| H1–H3 hero banners (brand, capsule, powder) | ✅ Live. Small icon captions on the powder pack are slightly garbled by Gemini; the main label is correct |
+| H4 hero-offers | ➖ Not used: the combo shot went to the About card instead (client call). The offers slide keeps the cut-out look |
+| A1 about-story | ✅ Live: the all-four-packs combo shot, cropped to 4:5 with the wall extended upward |
 
 Originals go in `src/assets/img/v5/source/` (gitignored). The processed `.webp` files sit in `src/assets/img/v5/`.
 
@@ -65,7 +66,7 @@ photo, then paste the prompt.
 - **Landscape 16:9**, as large as Gemini allows.
 - **Left 45%: plain and empty.** The heading, text and buttons sit on top of it. No props or bright light there.
 - **Products in the right half**, centred at about 70% across. Keep them well inside the frame. On mobile the
-  site shows a square crop of the right half, so nothing important may touch the right edge.
+  site shows a 4:3 crop from the right edge, so nothing important may touch the right edge.
 - **Top and bottom 15% stay calm.** Wide screens crop them a little, and the slider dots sit at the bottom.
 - Same light and quality across all four, so the slider feels like one set.
 

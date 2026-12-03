@@ -69,17 +69,17 @@ function Seal({ text, active }) {
 }
 
 // Gemini banner with the packs already in it: full-bleed behind the slide on desktop (see Slide),
-// cropped to a square on the packs below the text on mobile. Desktop keeps an empty box here for the seal.
+// cropped 4:3 to the right-hand packs below the text on mobile. Desktop keeps an empty box here for the seal.
 function BannerVisual({ slide, active }) {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[680px] lg:aspect-[5/4]">
+    <div className="relative mx-auto aspect-[4/3] w-full max-w-[680px] lg:aspect-[5/4]">
       <img
         src={slide.image}
         alt=""
         aria-hidden="true"
         loading={slide === heroSlides[0] ? "eager" : "lazy"}
         className="absolute inset-0 h-full w-full rounded-[28px] object-cover lg:hidden"
-        style={{ objectPosition: "74% 50%" }}
+        style={{ objectPosition: "100% 50%" }}
       />
       <Seal text={slide.seal} active={active} />
     </div>
