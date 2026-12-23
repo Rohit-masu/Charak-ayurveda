@@ -104,7 +104,7 @@ export default function ProductDialog({ product: initial, onClose }) {
         <div className="space-y-6 p-6 sm:p-10">
           <div>
             <p className="label text-[color:var(--p-deep)]">
-              {product.category} · {product.size}
+              {[product.category, product.size].filter(Boolean).join(" · ")}
             </p>
             <h2 id="dlg-title" className="mt-3 font-display text-4xl font-light leading-tight sm:text-5xl">
               {product.name}

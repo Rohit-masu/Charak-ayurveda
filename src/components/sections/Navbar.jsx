@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, ShoppingBag } from "lucide-react";
+import { ChevronDown, ChevronRight, MessageCircle, Phone, ShoppingBag, X } from "lucide-react";
 import Crest from "../ui/Crest";
-import ArrowLink from "../ui/ArrowLink";
 import AnnouncementBar from "../store/AnnouncementBar";
 import MegaMenu from "./MegaMenu";
 import { useCart } from "../../lib/cart";
@@ -69,26 +68,26 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
     const el = menu.current;
     if (!el || (!open && !wasOpen.current)) return undefined;
     wasOpen.current = open;
+    const drawer = el.querySelector("[data-drawer]");
+    const shade = el.querySelector("[data-shade]");
     if (open) {
       window.lenis?.stop();
-      // The bar may have slid away on scroll; bring it back so the close button is reachable.
-      gsap.to(bar.current, { yPercent: 0, duration: 0.4, overwrite: true });
       gsap
         .timeline()
         .set(el, { visibility: "visible" })
-        .fromTo(el, { clipPath: "circle(0% at 100% 0%)" }, { clipPath: "circle(150% at 100% 0%)", duration: 1.1, ease: "expo.inOut" })
-        .from(el.querySelectorAll("[data-menu-item]"), { yPercent: 110, stagger: 0.06, duration: 1 }, "-=0.55");
+        .fromTo(shade, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0)
+        .fromTo(drawer, { xPercent: 100 }, { xPercent: 0, duration: 0.6, ease: "expo.out" }, 0)
+        .from(el.querySelectorAll("[data-menu-item]"), { x: 24, opacity: 0, stagger: 0.04, duration: 0.5 }, 0.15);
+      el.querySelector("[data-menu-close]")?.focus();
       const onKey = (e) => e.key === "Escape" && setOpen(false);
       window.addEventListener("keydown", onKey);
       return () => window.removeEventListener("keydown", onKey);
     }
     window.lenis?.start();
-    gsap.to(el, {
-      clipPath: "circle(0% at 100% 0%)",
-      duration: 0.8,
-      ease: "expo.inOut",
-      onComplete: () => gsap.set(el, { visibility: "hidden" }),
-    });
+    gsap
+      .timeline({ onComplete: () => gsap.set(el, { visibility: "hidden" }) })
+      .to(drawer, { xPercent: 100, duration: 0.45, ease: "power3.in" }, 0)
+      .to(shade, { opacity: 0, duration: 0.45 }, 0);
     return undefined;
   }, [open]);
 
@@ -224,39 +223,77 @@ export default function Navbar({ onOpenProduct, onChooseType }) {
         <div aria-hidden="true" className="fixed inset-0 z-40 hidden bg-forest/25 backdrop-blur-sm lg:block" onPointerEnter={closeMega} />
       )}
 
-      <div
-        ref={menu}
-        id="site-menu"
-        className="invisible fixed inset-0 z-[45] flex flex-col justify-between bg-sand px-6 pb-10 pt-36"
-        style={{ clipPath: "circle(0% at 100% 0%)" }}
-        aria-hidden={!open}
-      >
-        <ul className="space-y-2">
-          {nav.map((item, i) => (
-            <li key={item.href} className="overflow-hidden">
-              <a
-                data-menu-item
-                href={item.href}
-                tabIndex={open ? 0 : -1}
-                onClick={(e) => go(e, item.href)}
-                className="flex items-baseline gap-4 font-display text-[10.5vw] font-light leading-[1.1] text-charcoal sm:text-6xl"
-              >
-                <span className="font-sans text-xs text-brand-dark">0{i + 1}</span>
-                {item.label}
+      {/* Mobile menu: a drawer from the right over a dimmed page (not a full-screen takeover). */}
+      <div ref={menu} id="site-menu" className="invisible fixed inset-0 z-[70] lg:hidden" aria-hidden={!open} inert={open ? undefined : ""}>
+        <div data-shade className="absolute inset-0 bg-charcoal/45 backdrop-blur-[2px]" onClick={() => setOpen(false)} />
+        <aside
+          data-drawer
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu"
+          className="absolute inset-y-0 right-0 flex w-[min(86vw,380px)] flex-col overflow-y-auto rounded-l-[28px] bg-ivory shadow-[-30px_0_60px_-30px_rgba(31,42,34,0.5)]"
+        >
+          <div className="flex items-center justify-between border-b border-charcoal/10 px-6 py-5">
+            <span className="flex items-center gap-3 text-gold-light">
+              <Crest className="h-9 w-9" />
+              <span className="leading-none">
+                <span className="block font-display text-[17px] tracking-[0.22em] text-charcoal">CHARAK</span>
+                <span className="label mt-1 block text-[8px] text-brand-dark">Ayurveda</span>
+              </span>
+            </span>
+            <button
+              type="button"
+              data-menu-close
+              onClick={() => setOpen(false)}
+              className="grid h-11 w-11 place-items-center rounded-full border border-charcoal/15 text-charcoal"
+              aria-label="Close menu"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <ul className="px-3 py-4">
+            {nav.map((item) => (
+              <li key={item.href}>
+                <a
+                  data-menu-item
+                  href={item.href}
+                  onClick={(e) => go(e, item.href)}
+                  className="flex items-center justify-between rounded-2xl px-3 py-3.5 font-display text-[1.6rem] leading-tight text-charcoal transition-colors active:bg-sand"
+                >
+                  {item.label}
+                  <ChevronRight size={18} className="text-brand-dark/60" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div data-menu-item className="mt-auto space-y-3 border-t border-charcoal/10 px-6 py-6">
+            <div className="grid grid-cols-2 gap-2">
+              <a href={contact.phoneHref} className="flex h-12 items-center justify-center gap-2 rounded-full border border-charcoal/15 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal">
+                <Phone size={15} /> Call
               </a>
-            </li>
-          ))}
-        </ul>
-        <div className="space-y-6">
-          <ArrowLink href="#connect" onClick={() => goTo("#connect")}>
-            Send an enquiry
-          </ArrowLink>
-          <p className="text-sm text-charcoal/60">
-            {contact.email}
-            <br />
-            {site.sanskrit}
-          </p>
-        </div>
+              <a
+                href={whatsappUrl(`Hello ${site.brand},\nI have a question.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-12 items-center justify-center gap-2 rounded-full bg-[#1F7A4D] text-[11px] font-semibold uppercase tracking-[0.16em] text-white"
+              >
+                <MessageCircle size={15} /> WhatsApp
+              </a>
+            </div>
+            <button
+              type="button"
+              onClick={() => goTo("#connect")}
+              className="flex h-12 w-full items-center justify-center rounded-full bg-forest text-[11px] font-semibold uppercase tracking-[0.2em] text-ivory"
+            >
+              Send an enquiry
+            </button>
+            <p className="pt-1 text-center text-xs text-charcoal/55">
+              {contact.phoneDisplay} · {site.sanskrit}
+            </p>
+          </div>
+        </aside>
       </div>
     </>
   );

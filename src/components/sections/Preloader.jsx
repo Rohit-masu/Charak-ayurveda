@@ -45,7 +45,8 @@ export default function Preloader() {
         <span data-pre-logo className="block">
           <Crest className="h-24 w-24 sm:h-28 sm:w-28" />
         </span>
-        <p data-pre-word className="mt-8 flex overflow-hidden font-display text-3xl font-light tracking-[0.3em] text-charcoal sm:text-4xl">
+        {/* sized by viewport width on phones so "CHARAK AYURVEDA" never runs off a narrow screen */}
+        <p data-pre-word className="mt-8 flex max-w-[92vw] overflow-hidden font-display text-[6.2vw] font-light tracking-[0.18em] text-charcoal sm:text-4xl sm:tracking-[0.3em]">
           {site.brand.toUpperCase().split("").map((c, i) => (
             <span key={i} className="inline-block whitespace-pre">
               {c}

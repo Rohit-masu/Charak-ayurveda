@@ -44,7 +44,11 @@ function Action({ action, primary, dark, onOpen }) {
     );
   const onClick = () => {
     if (action.product) add(action.product);
-    else if (action.open) onOpen(productById(action.open));
+    else if (action.open) {
+      // The product may have been hidden in the admin panel.
+      const product = productById(action.open);
+      if (product) onOpen(product);
+    }
     else if (action.href) scrollToHash(action.href);
   };
   return (

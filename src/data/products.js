@@ -8,9 +8,9 @@
 // grey studio backdrop lifted to white and the generator watermark removed (see docs/V5_STORE_PLAN.md), so they
 // can sit on any tint with `mix-blend-multiply`.
 import capsuleEmerald from "../assets/img/real/rati-shakti-capsule-emerald.webp";
-import capsuleIvory from "../assets/img/real/rati-shakti-capsule-ivory.webp";
 import powderRoyal from "../assets/img/real/rati-shakti-powder-royal.webp";
-import powderTub from "../assets/img/real/rati-shakti-powder-tub.webp";
+import placeholderOil from "../assets/img/real/placeholder-oil.webp";
+import placeholderMajun from "../assets/img/real/placeholder-majun.webp";
 // Transparent cut-outs (dark packs only — the white packs cannot be cut cleanly from a white backdrop).
 // These can sit on any background, including dark photos.
 import cutCapsuleEmerald from "../assets/img/real/cut-capsule-emerald.webp";
@@ -79,17 +79,19 @@ const base = {
   brand: "Rati Shakti",
   concerns: ["vitality"],
   price: store.defaultPrice,
-  mrp: null, // set an MRP above the price to show a strike-through and "% off"
+  mrp: null, // set an MRP above the price to show a strike-through and "% off" (price is the MRP today)
   inStock: true,
   faq: [],
 };
 
+// Client line-up and MRPs (Dec 2026): Capsule ₹3,999 · Powder ₹2,999 · Oil ₹1,999 · Majun ₹2,999.
+// Oil and Majun have no pack photo or label details yet: they show a placeholder until the admin panel adds them.
 export const products = [
   {
     ...base,
-    id: "rati-shakti-capsule-emerald",
+    id: "rati-shakti-capsule",
     name: "Rati Shakti Capsule",
-    variant: "Emerald pack",
+    variant: "",
     category: "Capsules",
     size: "30 capsules",
     badge: "New launch", // only badges that are true — no "Bestseller" until sales data backs it
@@ -102,29 +104,13 @@ export const products = [
     images: [capsuleEmerald],
     cutout: cutCapsuleEmerald,
     theme: emerald,
+    price: 3999,
   },
   {
     ...base,
-    id: "rati-shakti-capsule-ivory",
-    name: "Rati Shakti Capsule",
-    variant: "Ivory pack",
-    category: "Capsules",
-    size: "30 capsules",
-    badge: "New",
-    tagline: "Strength · Energy · Vitality",
-    description:
-      "The same Rati Shakti capsule formulation in the ivory-and-green pack: 500 mg hard gelatin capsules with ten classical Ayurvedic botanicals.",
-    highlights: capsuleHighlights,
-    ingredients: capsuleIngredients,
-    directions: capsuleDirections,
-    images: [capsuleIvory],
-    theme: ivoryGreen,
-  },
-  {
-    ...base,
-    id: "rati-shakti-powder-royal",
+    id: "rati-shakti-powder",
     name: "Rati Shakti Powder",
-    variant: "Royal jar",
+    variant: "",
     category: "Powder",
     size: "100 g",
     badge: "",
@@ -137,23 +123,41 @@ export const products = [
     images: [powderRoyal],
     cutout: cutPowderRoyal,
     theme: royal,
+    price: 2999,
   },
   {
     ...base,
-    id: "rati-shakti-powder-tub",
-    name: "Rati Shakti Powder",
-    variant: "Family tub",
-    category: "Powder",
-    size: "100 g",
-    badge: "",
-    tagline: "Strength · Stamina · Vitality",
-    description:
-      "Rati Shakti powder in a sealed 100 g tub, with ten classical Ayurvedic botanicals including Ashwagandha, Kaunch Beej and Shilajit.",
-    highlights: powderHighlights,
-    ingredients: powderIngredients,
-    directions: powderDirections,
-    images: [powderTub],
+    id: "rati-shakti-oil",
+    name: "Rati Shakti Oil",
+    variant: "",
+    category: "Oil",
+    size: "",
+    badge: "Coming soon",
+    tagline: "",
+    description: "Rati Shakti Oil from Charak Ayurveda. Pack details and ingredients will be added here soon.",
+    highlights: [],
+    ingredients: [],
+    directions: "",
+    images: [placeholderOil],
+    theme: ivoryGreen,
+    price: 1999,
+  },
+  {
+    ...base,
+    id: "rati-shakti-majun",
+    name: "Rati Shakti Majun",
+    variant: "",
+    category: "Majun",
+    size: "",
+    badge: "Coming soon",
+    tagline: "",
+    description: "Rati Shakti Majun from Charak Ayurveda. Pack details and ingredients will be added here soon.",
+    highlights: [],
+    ingredients: [],
+    directions: "",
+    images: [placeholderMajun],
     theme: tub,
+    price: 2999,
   },
 ];
 
@@ -172,24 +176,24 @@ export const offers = [
     title: "Capsule + Powder duo",
     tag: "Combo offer",
     text: "One Rati Shakti Capsule and one Rati Shakti Powder, packed as one order.",
-    items: ["rati-shakti-capsule-emerald", "rati-shakti-powder-royal"],
-    price: 5400,
+    items: ["rati-shakti-capsule", "rati-shakti-powder"],
+    price: 6299,
   },
   {
     id: "offer-capsule-two",
     title: "Two-month capsule pack",
     tag: "Save more",
     text: "Two packs of Rati Shakti Capsule (30 capsules each).",
-    items: ["rati-shakti-capsule-emerald", "rati-shakti-capsule-emerald"],
-    price: 5600,
+    items: ["rati-shakti-capsule", "rati-shakti-capsule"],
+    price: 7499,
   },
   {
     id: "offer-complete-range",
     title: "The complete range",
     tag: "Best value",
-    text: "All four Rati Shakti packs — both capsule packs and both powder packs.",
-    items: ["rati-shakti-capsule-emerald", "rati-shakti-capsule-ivory", "rati-shakti-powder-royal", "rati-shakti-powder-tub"],
-    price: 10500,
+    text: "The whole Rati Shakti range — Capsule, Powder, Oil and Majun.",
+    items: ["rati-shakti-capsule", "rati-shakti-powder", "rati-shakti-oil", "rati-shakti-majun"],
+    price: 10499,
   },
 ];
 

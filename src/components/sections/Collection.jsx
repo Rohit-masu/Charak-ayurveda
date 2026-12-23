@@ -29,7 +29,7 @@ export default function Collection({ onOpen }) {
               Our <em className="font-normal italic text-gold-dark">products.</em>
             </SplitText>
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-charcoal/60">
-              Rati Shakti in capsule and powder form, each made with the same ten classical Ayurvedic botanicals. Add to cart and
+              The Rati Shakti range: Capsule, Powder, Oil and Majun. Add to cart and
               place your order on WhatsApp in one tap.
             </p>
           </div>

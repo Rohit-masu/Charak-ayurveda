@@ -6,6 +6,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource/tiro-devanagari-sanskrit/400.css";
 import App from "./App";
 import { CartProvider } from "./lib/cart";
+import { loadCms } from "./lib/cms";
 import Privacy from "./pages/Privacy";
 import "./index.css";
 
@@ -13,7 +14,9 @@ import "./index.css";
 // vercel.json on Vercel, public/.htaccess on Hostinger.
 const isPrivacy = window.location.pathname.replace(/\/+$/, "") === "/privacy";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+// Content from the admin panel is applied before the first render (see lib/cms.js; off without VITE_CMS_URL).
+loadCms().finally(() =>
+  ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     {isPrivacy ? (
       <Privacy />
@@ -23,4 +26,5 @@ ReactDOM.createRoot(document.getElementById("root")).render(
       </CartProvider>
     )}
   </React.StrictMode>
+  )
 );

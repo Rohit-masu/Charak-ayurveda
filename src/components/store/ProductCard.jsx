@@ -41,7 +41,7 @@ export default function ProductCard({ product, onOpen }) {
 
       <div className="flex flex-1 flex-col p-3.5 sm:p-6">
         <p className="label text-[8.5px] tracking-[0.2em] text-[color:var(--p-deep)] sm:text-[9.5px] sm:tracking-label">
-          {product.category} · {product.size}
+          {[product.category, product.size].filter(Boolean).join(" · ")}
         </p>
         <h3 className="mt-2 font-display text-[1.1rem] leading-tight text-charcoal sm:text-[1.45rem]">
           <button type="button" onClick={() => onOpen(product)} className="text-left hover:underline hover:decoration-sandstone hover:underline-offset-4">

@@ -57,7 +57,7 @@ export default function MegaMenu({ active, onGo, onOpenProduct, onChooseType }) 
                 </span>
                 <span className="block p-5">
                   <span className="label block text-[9.5px] text-brand-dark">
-                    {p.category} · {p.size}
+                    {[p.category, p.size].filter(Boolean).join(" · ")}
                   </span>
                   <span className="mt-1.5 block font-display text-xl leading-tight text-charcoal">{p.name}</span>
                   <span className="block text-xs text-charcoal/55">{p.variant}</span>

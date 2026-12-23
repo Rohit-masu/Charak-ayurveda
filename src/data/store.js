@@ -6,7 +6,8 @@ export const store = {
   gstRate: 5,
   // false: product prices are before GST and the cart adds GST on top.
   // true:  product prices already include GST and the cart shows the GST part inside the total.
-  pricesIncludeGst: false,
+  // Product prices are MRPs (client, Dec 2026). MRP already includes all taxes, so GST must not be added on top.
+  pricesIncludeGst: true,
   // Line under the cart total. Shipping and payment are confirmed on WhatsApp in phase 1 (no payment gateway yet).
   checkoutNote: "Our team confirms delivery and payment with you on WhatsApp.",
 };

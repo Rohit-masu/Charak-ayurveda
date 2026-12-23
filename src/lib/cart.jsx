@@ -43,6 +43,8 @@ export function CartProvider({ children }) {
   }, [toast]);
 
   const add = useCallback((key, qty = 1, { openDrawer = false } = {}) => {
+    // A product or offer hidden in the admin panel cannot be added.
+    if (!resolve(key)) return;
     setLines((prev) => {
       const found = prev.find((l) => l.key === key);
       return found ? prev.map((l) => (l.key === key ? { ...l, qty: Math.min(99, l.qty + qty) } : l)) : [...prev, { key, qty }];
