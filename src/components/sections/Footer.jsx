@@ -2,10 +2,12 @@ import { ArrowUp } from "lucide-react";
 import Crest from "../ui/Crest";
 import ArrowLink from "../ui/ArrowLink";
 import { gsap, prefersReducedMotion, scrollToHash, useGsap } from "../../lib/motion";
-import { contact, nav, site } from "../../data/site";
+import { contact, legal, nav, site } from "../../data/site";
 import { fullName, products } from "../../data/products";
 
 const year = new Date().getFullYear();
+// The office app, for staff only. Set VITE_STAFF_URL once the app is online; until then no link is shown.
+const STAFF_URL = import.meta.env.VITE_STAFF_URL;
 
 export default function Footer({ onOpen }) {
   const ref = useGsap((el) => {
@@ -81,7 +83,14 @@ export default function Footer({ onOpen }) {
           </div>
         </div>
 
-        <p className="border-t border-ivory/10 py-8 text-xs leading-relaxed text-ivory/45">{site.disclaimer}</p>
+        <div className="space-y-2 border-t border-ivory/10 py-8 text-xs leading-relaxed text-ivory/45">
+          {(legal.gstin || legal.udyam) && (
+            <p className="text-ivory/60">
+              {[!legal.company.startsWith("[") && legal.company, legal.gstin && `GSTIN ${legal.gstin}`, legal.udyam && `MSME (Udyam) ${legal.udyam}`].filter(Boolean).join(" · ")}
+            </p>
+          )}
+          <p>{site.disclaimer}</p>
+        </div>
       </div>
 
       <p
@@ -104,6 +113,11 @@ export default function Footer({ onOpen }) {
           <a href="/privacy" className="hover:text-gold-light">
             Privacy policy
           </a>
+          {STAFF_URL && (
+            <a href={STAFF_URL} rel="nofollow" className="hover:text-gold-light">
+              Staff login
+            </a>
+          )}
         </span>
         <a href="#top" onClick={(e) => go(e, "#top")} className="inline-flex items-center gap-2 hover:text-gold-light">
           Back to top <ArrowUp size={13} />

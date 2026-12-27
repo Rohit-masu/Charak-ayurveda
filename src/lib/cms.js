@@ -6,7 +6,7 @@
 // so the shop never shows an empty page because of the server.
 import placeholderOil from "../assets/img/real/placeholder-oil.webp";
 import { categories, offers, productById, products } from "../data/products";
-import { contact } from "../data/site";
+import { contact, legal } from "../data/site";
 import { announcements, store } from "../data/store";
 
 const CMS_URL = (import.meta.env.VITE_CMS_URL || "").replace(/\/+$/, "");
@@ -81,6 +81,11 @@ function apply(data) {
   if (Array.isArray(data.products)) applyProducts(data.products);
   if (Array.isArray(data.offers)) applyOffers(data.offers);
   if (data.contact) applyContact(data.contact);
+  if (data.business) {
+    if (text(data.business.legalName)) legal.company = data.business.legalName;
+    if (text(data.business.gstin)) legal.gstin = data.business.gstin;
+    if (text(data.business.udyam)) legal.udyam = data.business.udyam;
+  }
   if (data.store) {
     if (amount(data.store.gstRate) !== null) store.gstRate = data.store.gstRate;
     if (typeof data.store.pricesIncludeGst === "boolean") store.pricesIncludeGst = data.store.pricesIncludeGst;

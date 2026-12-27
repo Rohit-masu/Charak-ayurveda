@@ -9,8 +9,8 @@
 // can sit on any tint with `mix-blend-multiply`.
 import capsuleEmerald from "../assets/img/real/rati-shakti-capsule-emerald.webp";
 import powderRoyal from "../assets/img/real/rati-shakti-powder-royal.webp";
-import placeholderOil from "../assets/img/real/placeholder-oil.webp";
-import placeholderMajun from "../assets/img/real/placeholder-majun.webp";
+import oilSpray from "../assets/img/real/rati-shakti-oil-spray.webp";
+import majunJar from "../assets/img/real/rati-shakti-majun-jar.webp";
 // Transparent cut-outs (dark packs only — the white packs cannot be cut cleanly from a white backdrop).
 // These can sit on any background, including dark photos.
 import cutCapsuleEmerald from "../assets/img/real/cut-capsule-emerald.webp";
@@ -130,15 +130,16 @@ export const products = [
     id: "rati-shakti-oil",
     name: "Rati Shakti Oil",
     variant: "",
+    // Details as printed on the pack (client photos, Dec 2026). Ingredients and directions still to come from the client.
     category: "Oil",
-    size: "",
-    badge: "Coming soon",
-    tagline: "",
-    description: "Rati Shakti Oil from Charak Ayurveda. Pack details and ingredients will be added here soon.",
-    highlights: [],
+    size: "50 ml spray",
+    badge: "New launch",
+    tagline: "For Hair · Skin · Body",
+    description: "Rati Shakti Herbal Massage Oil from Charak Ayurveda — a 100% Ayurvedic herbal formulation in a 50 ml spray bottle, for hair, skin and body.",
+    highlights: ["Herbal massage oil", "Easy spray bottle", "For hair, skin and body", "GMP-certified Ayurvedic product"],
     ingredients: [],
     directions: "",
-    images: [placeholderOil],
+    images: [oilSpray],
     theme: ivoryGreen,
     price: 1999,
   },
@@ -148,14 +149,14 @@ export const products = [
     name: "Rati Shakti Majun",
     variant: "",
     category: "Majun",
-    size: "",
-    badge: "Coming soon",
-    tagline: "",
-    description: "Rati Shakti Majun from Charak Ayurveda. Pack details and ingredients will be added here soon.",
-    highlights: [],
+    size: "100 g",
+    badge: "New launch",
+    tagline: "Strength · Vitality · Wellness",
+    description: "Rati Shakti Majun from Charak Ayurveda — a 100% Ayurvedic herbal avaleh in a 100 g jar.",
+    highlights: ["Herbal avaleh", "Strength · Vitality · Wellness", "100% Ayurvedic herbal formulation", "GMP-certified Ayurvedic product"],
     ingredients: [],
     directions: "",
-    images: [placeholderMajun],
+    images: [majunJar],
     theme: tub,
     price: 2999,
   },

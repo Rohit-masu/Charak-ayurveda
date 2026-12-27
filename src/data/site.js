@@ -1,6 +1,6 @@
 // Single source of truth for brand copy and contact details.
 // Always write the brand as "Charak Ayurveda" — never "Charak" on its own (client, Nov 2026).
-// Phone/WhatsApp and address updated by the client (4 Dec 2026). The email is still the v1 placeholder.
+// Phone/WhatsApp and address updated by the client (4 Dec 2026). Business email from the client (27 Dec 2026).
 export const site = {
   brand: "Charak Ayurveda",
   sanskrit: "चरक आयुर्वेद",
@@ -15,7 +15,11 @@ export const legal = {
   draft: true,
   company: "[Registered company name]",
   address: "",
-  privacyEmail: "",
+  privacyEmail: "official@ayurvedacharak.com",
+  // From the GST and MSME (Udyam) certificates. Shown in the footer once filled in, here or in the admin panel
+  // (Sales → Invoice settings), which wins when it has a value.
+  gstin: "",
+  udyam: "",
   retention: "[12 months]",
   updated: "November 2026",
 };
@@ -24,7 +28,7 @@ export const contact = {
   whatsappNumber: "919711654213",
   phoneDisplay: "+91 97116 54213",
   phoneHref: "tel:+919711654213",
-  email: "care@charakayurveda.in",
+  email: "official@ayurvedacharak.com",
   address: "2nd Floor, Plot No. 3, Sainik Vihar, Rajapur Khurd, Mohan Garden, New Delhi – 110059",
   hours: "Monday – Saturday, 9:00 AM – 6:00 PM",
   // Google Maps search for the address above; swap for the exact share link from Google Maps if the client has one.
