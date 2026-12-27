@@ -82,7 +82,6 @@ function apply(data) {
   if (Array.isArray(data.offers)) applyOffers(data.offers);
   if (data.contact) applyContact(data.contact);
   if (data.business) {
-    if (text(data.business.legalName)) legal.company = data.business.legalName;
     if (text(data.business.gstin)) legal.gstin = data.business.gstin;
     if (text(data.business.udyam)) legal.udyam = data.business.udyam;
   }

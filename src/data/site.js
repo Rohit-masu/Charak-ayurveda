@@ -11,15 +11,17 @@ export const site = {
 
 // Privacy policy details (src/pages/Privacy.jsx). Bracketed values are placeholders: get them from the client,
 // then set draft to false. Do not publish the policy with placeholders.
+// Name, address, GSTIN and Udyam number are from the GST (REG-06, 9 Dec 2026) and Udyam certificates.
+// The business is a proprietorship, so the legal name is the proprietor's.
 export const legal = {
   draft: true,
-  company: "[Registered company name]",
-  address: "",
+  company: "Vinita Sharma, proprietor of Charak Ayurveda",
+  address: "Second Floor, Plot No. 3, Phase 1 Mohan Garden, Sainik Vihar, New Delhi – 110059",
   privacyEmail: "official@ayurvedacharak.com",
   // From the GST and MSME (Udyam) certificates. Shown in the footer once filled in, here or in the admin panel
   // (Sales → Invoice settings), which wins when it has a value.
-  gstin: "",
-  udyam: "",
+  gstin: "07SXUPS2981B1ZI",
+  udyam: "UDYAM-DL-11-0168179",
   retention: "[12 months]",
   updated: "November 2026",
 };

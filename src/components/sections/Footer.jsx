@@ -86,7 +86,7 @@ export default function Footer({ onOpen }) {
         <div className="space-y-2 border-t border-ivory/10 py-8 text-xs leading-relaxed text-ivory/45">
           {(legal.gstin || legal.udyam) && (
             <p className="text-ivory/60">
-              {[!legal.company.startsWith("[") && legal.company, legal.gstin && `GSTIN ${legal.gstin}`, legal.udyam && `MSME (Udyam) ${legal.udyam}`].filter(Boolean).join(" · ")}
+              {[legal.gstin && `GSTIN ${legal.gstin}`, legal.udyam && `MSME (Udyam) ${legal.udyam}`].filter(Boolean).join(" · ")}
             </p>
           )}
           <p>{site.disclaimer}</p>
