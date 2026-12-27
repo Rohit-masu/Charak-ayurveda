@@ -11,7 +11,9 @@ import { announcements, store } from "../data/store";
 
 const CMS_URL = (import.meta.env.VITE_CMS_URL || "").replace(/\/+$/, "");
 const CACHE = "charak-cms-v1";
-const WAIT_MS = 2500;
+// How long the first paint waits for fresh content: longer when there is no saved copy to fall back on.
+const WAIT_FIRST_MS = 2500;
+const WAIT_CACHED_MS = 1200;
 
 const text = (v, fallback = "") => (typeof v === "string" ? v : fallback);
 const list = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === "string" && x.trim()) : []);
@@ -89,11 +91,11 @@ function apply(data) {
   }
 }
 
-async function fetchFresh() {
+async function fetchFresh(waitMs) {
   const abort = new AbortController();
-  const timer = setTimeout(() => abort.abort(), WAIT_MS);
+  const timer = setTimeout(() => abort.abort(), waitMs);
   try {
-    const res = await fetch(`${CMS_URL}/api/public/site`, { signal: abort.signal, credentials: "omit" });
+    const res = await fetch(`${CMS_URL}/api/public/site`, { signal: abort.signal, credentials: "omit", cache: "no-cache" });
     if (!res.ok) return null;
     const data = await res.json();
     try {
@@ -118,11 +120,7 @@ export async function loadCms() {
   } catch {
     cached = null;
   }
-  if (cached) {
-    // Show the last copy at once; the fresh copy is saved for the next visit.
-    apply(cached);
-    void fetchFresh();
-    return;
-  }
-  apply(await fetchFresh());
+  // Fresh content first, so an edit in the admin panel shows on the next reload;
+  // the saved copy is used only when the admin panel does not answer in time.
+  apply((await fetchFresh(cached ? WAIT_CACHED_MS : WAIT_FIRST_MS)) ?? cached);
 }
